@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Final Tugas Besar Tahap 2 - Kelompok dikici</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+  }
+  * {
+    font-family: "Times New Roman", Times, serif;
+    color: #000000;
+    box-sizing: border-box;
+  }
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+  }
+  .cover {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 1cm;
+  }
+  .cover h1 {
+    font-size: 15pt;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+  }
+  .cover h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 0 0 22px 0;
+  }
+  .cover .subtitle {
+    font-size: 12pt;
+    margin: 0 auto 24px auto;
+    max-width: 92%;
+  }
+  .cover .meta {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-bottom: 18px;
+  }
+  .cover .status {
+    font-style: italic;
+    margin: 24px 0 40px 0;
+    font-size: 11.5pt;
+  }
+  .cover .footer-univ {
+    margin-top: 50px;
+    font-weight: bold;
+    font-size: 12pt;
+    line-height: 1.65;
+  }
+  h1.bab {
+    font-size: 13pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0 12px 0;
+    page-break-after: avoid;
+  }
+  h2.subbab {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 14px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3.subsubbab {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p {
+    text-align: justify;
+    margin: 0 0 10px 0;
+  }
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 24px;
+  }
+  li {
+    text-align: justify;
+    margin-bottom: 4px;
+  }
+  code {
+    font-family: "Times New Roman", Times, serif;
+    font-style: italic;
+    color: #000000;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 11pt;
+    background-color: #ffffff;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+    background-color: #ffffff;
+    color: #000000;
+  }
+  th {
+    font-weight: bold;
+    text-align: center;
+  }
+  .cover table td {
+    text-align: left;
+  }
+  .cover table td:first-child,
+  .cover table td:nth-child(3) {
+    text-align: center;
+  }
+  .diagram-box {
+    margin: 12px 0 6px 0;
+    text-align: center;
+    background-color: #ffffff;
+    page-break-inside: avoid;
+  }
+  .diagram-box img {
+    max-width: 92%;
+    height: auto;
+    display: inline-block;
+  }
+  .caption {
+    text-align: center;
+    font-style: italic;
+    font-size: 11pt;
+    margin-bottom: 14px;
+  }
+  pre.code-block {
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px 12px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    margin: 8px 0 14px 0;
+    color: #000000;
+    page-break-inside: avoid;
+  }
+  .github-box {
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .ref-list p {
+    padding-left: 28px;
+    text-indent: -28px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HALAMAN SAMPUL ==================== -->
+<div class="cover">
+  <h1>LAPORAN FINAL TUGAS BESAR TAHAP 2</h1>
+  <h2>MATA KULIAH STRUKTUR DATA</h2>
+
+  <div class="subtitle">
+    Implementasi Multi Linked List (MLL-01) dan Binary Search Tree (BST) Rekursif<br>
+    pada Studi Kasus: <strong>Topik 6 &mdash; Kegiatan Relawan Sosial</strong>
+  </div>
+
+  <div class="meta">
+    Kelas: IF-49-10<br>
+    Kelompok: dikici
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 7%;">No.</th>
+        <th style="width: 26%;">Nama Lengkap</th>
+        <th style="width: 19%;">NIM</th>
+        <th style="width: 48%;">Pembagian Tugas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Naufal Rofif Jauhari</td>
+        <td>103012500363</td>
+        <td>Perancangan &amp; Implementasi ADT MLL-01 (List Relawan, List Kegiatan, &amp; List Relasi) beserta operasi dasar MLL (<code>mll.h</code>, <code>mll.cpp</code>)</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Melvin Ivander</td>
+        <td>103012500143</td>
+        <td>Perancangan &amp; Implementasi ADT BST Rekursif (Kalender Kegiatan berdasarkan Tanggal, key kembar, traversal, &amp; statistik) (<code>bst.h</code>, <code>bst.cpp</code>)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Affan Mangi Layana</td>
+        <td>103012500368</td>
+        <td>Implementasi Fungsionalitas Khusus Topik 6, Fitur Saran Opsional, Antarmuka Menu Utama tanpa <code>break</code>, &amp; Pengujian Integrasi (<code>main.cpp</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="status">Status Dokumen: Laporan Final Tahap 2 (Implementasi Lengkap &amp; Pengujian)</div>
+
+  <div class="footer-univ">
+    PROGRAM STUDI S1 INFORMATIKA<br>
+    FAKULTAS INFORMATIKA<br>
+    TELKOM UNIVERSITY<br>
+    2026
+  </div>
+</div>
+
+<!-- ==================== BAB I ==================== -->
+<h1 class="bab">BAB I<br>DESKRIPSI PROYEK, FITUR, DAN STRUKTUR DATA</h1>
+
+<h2 class="subbab">1.1 Deskripsi Proyek</h2>
+<p>
+  Organisasi dan komunitas sosial secara berkala menyelenggarakan berbagai kegiatan pengabdian masyarakat seperti bakti sosial, penanaman pohon, donor darah, posko kesehatan, hingga kelas literasi. Kegiatan tersebut melibatkan banyak relawan dari beragam domisili dan bidang keahlian, sementara setiap kegiatan memiliki batas kuota relawan, lokasi, serta tanggal pelaksanaan yang spesifik. Pengelolaan secara manual rentan menimbulkan kesalahan seperti kelebihan kuota peserta, jadwal ganda bagi seorang relawan pada tanggal yang sama, maupun lambatnya pencarian jadwal kegiatan pada periode tertentu.
+</p>
+<p>
+  Untuk menjawab permasalahan tersebut, kelompok <strong>dikici</strong> membangun aplikasi console berbahasa C++ bernama <strong>Sistem Manajemen Kegiatan Relawan Sosial</strong> (Topik 6). Aplikasi ini memadukan dua struktur data utama yang dibangun sepenuhnya secara mandiri (<em>custom Abstract Data Type</em> tanpa menggunakan library <em>Standard Template Library</em> / STL), yaitu <strong>Multi Linked List model MLL-01</strong> untuk memodelkan relasi banyak-ke-banyak (<em>many-to-many</em>) antara Relawan dan Kegiatan, serta <strong>Binary Search Tree (BST) rekursif</strong> sebagai indeks kalender kronologis berbasis tanggal pelaksanaan (<code>YYYYMMDD</code>).
+</p>
+<p>
+  Seluruh implementasi kode mematuhi kaidah pemrograman terstruktur mata kuliah Struktur Data: tidak menggunakan pernyataan <code>break</code> maupun <code>continue</code> di seluruh baris kode, tidak menggunakan <code>return</code> di dalam blok perulangan, menggunakan parameter referensi (<code>var</code> / <code>&amp;</code>) untuk manipulasi struktur data, serta menerapkan pendekatan rekursif penuh pada seluruh operasi BST sesuai masukan Asisten Praktikum (JEM) pada asistensi Tahap 1.
+</p>
+
+<h2 class="subbab">1.2 Struktur Data yang Digunakan</h2>
+
+<h3 class="subsubbab">1.2.1 Multi Linked List Model MLL-01</h3>
+<p>
+  Model <strong>MLL-01</strong> merepresentasikan relasi M-N dengan menyimpan <em>list relasi</em> di dalam setiap node <em>parent</em>. Pemetaan pointer pada program mengikuti spesifikasi modul dan arahan asistensi sebagai berikut:
+</p>
+<ul>
+  <li><strong>List Parent &mdash; <code>ListRelawan</code> (<code>adrParent</code>):</strong> Menyimpan elemen <code>ElmRelawan</code> dengan atribut <code>idRelawan</code>, <code>nama</code>, <code>domisili</code>, <code>keahlian</code>, pointer <code>firstRelasi</code>, dan pointer <code>next</code>. Penambahan elemen menggunakan metode <strong>Insert First</strong> (<code>insertFirstRelawan</code>).</li>
+  <li><strong>List Relasi &mdash; <code>ElmRelasi</code> (<code>adrRelasi</code>):</strong> Tersimpan di dalam masing-masing node <code>ElmRelawan</code>. Setiap node relasi menyimpan <code>peran</code>, <code>jamKontribusi</code>, pointer <code>ptrKegiatan</code> menuju node child, dan pointer <code>next</code>. Penambahan elemen menggunakan metode <strong>Insert First</strong> (<code>insertFirstRelasi</code>).</li>
+  <li><strong>List Child &mdash; <code>ListKegiatan</code> (<code>adrChild</code>):</strong> Menyimpan elemen <code>ElmKegiatan</code> dengan atribut <code>kodeKegiatan</code>, <code>namaKegiatan</code>, <code>lokasi</code>, <code>tanggal</code> (integer <code>YYYYMMDD</code>), <code>kebutuhanRelawan</code>, dan pointer <code>next</code>, dengan pointer penunjuk <code>first</code> dan <code>last</code>. Penambahan elemen menggunakan metode <strong>Insert Last</strong> (<code>insertLastKegiatan</code>).</li>
+</ul>
+
+<div class="diagram-box" style="page-break-inside: avoid;">
+  <svg width="620" height="315" viewBox="0 0 620 315" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Times New Roman', Times, serif; font-size: 9.5px;">
+    <defs>
+      <marker id="arrBlk" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+        <polygon points="0 0, 7 2.5, 0 5" fill="#000000"/>
+      </marker>
+    </defs>
+
+    <!-- Outer frame -->
+    <rect x="2" y="2" width="616" height="311" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="310" y="20" text-anchor="middle" font-weight="bold" font-size="11.5" fill="#000000">Rancangan Multi Linked List Model MLL-01 (List Relawan, List Relasi, &amp; List Kegiatan)</text>
+    <line x1="2" y1="28" x2="618" y2="28" stroke="#000000" stroke-width="0.8"/>
+
+    <!-- LRelawan.first -->
+    <rect x="14" y="42" width="76" height="22" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="52" y="56" text-anchor="middle" font-weight="bold" fill="#000000">LRelawan.first</text>
+    <polyline points="52,64 52,78 104,78" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+
+    <!-- Parent 1: REL-01 (Budi) -->
+    <rect x="106" y="56" width="142" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="106" y1="70" x2="248" y2="70" stroke="#000000" stroke-width="0.8"/>
+    <line x1="176" y1="56" x2="176" y2="96" stroke="#000000" stroke-width="0.8"/>
+    <line x1="220" y1="56" x2="220" y2="96" stroke="#000000" stroke-width="0.8"/>
+    <text x="141" y="66" text-anchor="middle" font-size="8.5">info</text>
+    <text x="198" y="66" text-anchor="middle" font-size="8.5">firstRelasi</text>
+    <text x="234" y="66" text-anchor="middle" font-size="8.5">next</text>
+    <text x="141" y="81" text-anchor="middle" font-weight="bold">REL-01</text>
+    <text x="141" y="92" text-anchor="middle">(Budi)</text>
+    <line x1="234" y1="83" x2="284" y2="83" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+
+    <!-- Parent 2: REL-02 (Siti) -->
+    <rect x="286" y="56" width="142" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="286" y1="70" x2="428" y2="70" stroke="#000000" stroke-width="0.8"/>
+    <line x1="356" y1="56" x2="356" y2="96" stroke="#000000" stroke-width="0.8"/>
+    <line x1="400" y1="56" x2="400" y2="96" stroke="#000000" stroke-width="0.8"/>
+    <text x="321" y="66" text-anchor="middle" font-size="8.5">info</text>
+    <text x="378" y="66" text-anchor="middle" font-size="8.5">firstRelasi</text>
+    <text x="414" y="66" text-anchor="middle" font-size="8.5">next</text>
+    <text x="321" y="81" text-anchor="middle" font-weight="bold">REL-02</text>
+    <text x="321" y="92" text-anchor="middle">(Siti)</text>
+    <line x1="414" y1="83" x2="462" y2="83" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+
+    <!-- Parent 3: REL-03 (Andi) -->
+    <rect x="464" y="56" width="142" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="464" y1="70" x2="606" y2="70" stroke="#000000" stroke-width="0.8"/>
+    <line x1="534" y1="56" x2="534" y2="96" stroke="#000000" stroke-width="0.8"/>
+    <line x1="578" y1="56" x2="578" y2="96" stroke="#000000" stroke-width="0.8"/>
+    <text x="499" y="66" text-anchor="middle" font-size="8.5">info</text>
+    <text x="556" y="66" text-anchor="middle" font-size="8.5">firstRelasi</text>
+    <text x="592" y="66" text-anchor="middle" font-size="8.5">next</text>
+    <text x="499" y="81" text-anchor="middle" font-weight="bold">REL-03</text>
+    <text x="499" y="92" text-anchor="middle">(Andi)</text>
+    <text x="556" y="86" text-anchor="middle">/</text>
+    <text x="592" y="86" text-anchor="middle">/</text>
+
+    <!-- Relasi 1 of P1 -->
+    <line x1="198" y1="88" x2="198" y2="117" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+    <rect x="128" y="119" width="136" height="32" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="128" y1="131" x2="264" y2="131" stroke="#000000" stroke-width="0.8"/>
+    <line x1="186" y1="119" x2="186" y2="151" stroke="#000000" stroke-width="0.8"/>
+    <line x1="234" y1="119" x2="234" y2="151" stroke="#000000" stroke-width="0.8"/>
+    <text x="157" y="128" text-anchor="middle" font-size="8">info</text>
+    <text x="210" y="128" text-anchor="middle" font-size="8">ptrKegiatan</text>
+    <text x="249" y="128" text-anchor="middle" font-size="8">next</text>
+    <text x="157" y="144" text-anchor="middle" font-weight="bold">Medis | 6j</text>
+
+    <!-- Relasi 2 of P1 -->
+    <line x1="249" y1="143" x2="249" y2="162" stroke="#000000" stroke-width="1"/>
+    <polyline points="249,162 198,162 198,171" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+    <rect x="128" y="173" width="136" height="32" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="128" y1="185" x2="264" y2="185" stroke="#000000" stroke-width="0.8"/>
+    <line x1="186" y1="173" x2="186" y2="205" stroke="#000000" stroke-width="0.8"/>
+    <line x1="234" y1="173" x2="234" y2="205" stroke="#000000" stroke-width="0.8"/>
+    <text x="157" y="182" text-anchor="middle" font-size="8">info</text>
+    <text x="210" y="182" text-anchor="middle" font-size="8">ptrKegiatan</text>
+    <text x="249" y="182" text-anchor="middle" font-size="8">next</text>
+    <text x="157" y="198" text-anchor="middle" font-weight="bold">Anggota | 4j</text>
+    <text x="249" y="198" text-anchor="middle">/</text>
+
+    <!-- Relasi 1 of P2 -->
+    <line x1="378" y1="88" x2="378" y2="117" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+    <rect x="308" y="119" width="136" height="32" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="308" y1="131" x2="444" y2="131" stroke="#000000" stroke-width="0.8"/>
+    <line x1="366" y1="119" x2="366" y2="151" stroke="#000000" stroke-width="0.8"/>
+    <line x1="414" y1="119" x2="414" y2="151" stroke="#000000" stroke-width="0.8"/>
+    <text x="337" y="128" text-anchor="middle" font-size="8">info</text>
+    <text x="390" y="128" text-anchor="middle" font-size="8">ptrKegiatan</text>
+    <text x="429" y="128" text-anchor="middle" font-size="8">next</text>
+    <text x="337" y="144" text-anchor="middle" font-weight="bold">Logistik | 5j</text>
+    <text x="429" y="144" text-anchor="middle">/</text>
+
+    <!-- Dashed ptrKegiatan arrows to Child -->
+    <polyline points="210,151 210,165 278,165 278,220 198,220 198,236" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+    <polyline points="210,205 210,226 365,226 365,236" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+    <line x1="390" y1="151" x2="390" y2="236" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+
+    <!-- LKegiatan.first -->
+    <rect x="14" y="218" width="80" height="22" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="54" y="232" text-anchor="middle" font-weight="bold">LKegiatan.first</text>
+    <polyline points="54,240 54,258 118,258" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+
+    <!-- Child 1: KEG-01 -->
+    <rect x="120" y="238" width="146" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="120" y1="251" x2="266" y2="251" stroke="#000000" stroke-width="0.8"/>
+    <line x1="234" y1="238" x2="234" y2="278" stroke="#000000" stroke-width="0.8"/>
+    <text x="177" y="248" text-anchor="middle" font-size="8.5">info</text>
+    <text x="250" y="248" text-anchor="middle" font-size="8.5">next</text>
+    <text x="177" y="262" text-anchor="middle" font-weight="bold" font-size="8.5">KEG-01 | Baksos Desa</text>
+    <text x="177" y="273" text-anchor="middle" font-size="8">Tgl: 20261105 | Kuota: 2</text>
+    <line x1="250" y1="264" x2="314" y2="264" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+
+    <!-- Child 2: KEG-02 -->
+    <rect x="316" y="238" width="146" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="316" y1="251" x2="462" y2="251" stroke="#000000" stroke-width="0.8"/>
+    <line x1="430" y1="238" x2="430" y2="278" stroke="#000000" stroke-width="0.8"/>
+    <text x="373" y="248" text-anchor="middle" font-size="8.5">info</text>
+    <text x="446" y="248" text-anchor="middle" font-size="8.5">next</text>
+    <text x="373" y="262" text-anchor="middle" font-weight="bold" font-size="8.5">KEG-02 | Tanam Pohon</text>
+    <text x="373" y="273" text-anchor="middle" font-size="8">Tgl: 20261115 | Kuota: 3</text>
+    <text x="446" y="267" text-anchor="middle">/</text>
+
+    <!-- LKegiatan.last -->
+    <rect x="502" y="218" width="80" height="22" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="542" y="232" text-anchor="middle" font-weight="bold">LKegiatan.last</text>
+    <polyline points="542,240 542,258 464,258" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+
+    <!-- Legend -->
+    <rect x="14" y="287" width="592" height="19" fill="#ffffff" stroke="#000000" stroke-width="0.8"/>
+    <line x1="26" y1="297" x2="62" y2="297" stroke="#000000" stroke-width="1" marker-end="url(#arrBlk)"/>
+    <text x="70" y="300" font-size="8.5">Garis utuh: first / last / firstRelasi / next</text>
+    <line x1="275" y1="297" x2="311" y2="297" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" marker-end="url(#arrBlk)"/>
+    <text x="319" y="300" font-size="8.5">Garis putus-putus: ptrKegiatan</text>
+    <text x="515" y="300" font-size="8.5" font-weight="bold">/  =  nullptr</text>
+  </svg>
+  <div class="caption" style="margin-top: 6px;">Gambar 1.1 Rancangan Struktur Blok Memori Multi Linked List Model MLL-01 (Topik 6)</div>
+</div>
+
+<h3 class="subsubbab">1.2.2 Binary Search Tree (BST) Kalender Kegiatan</h3>
+<p>
+  Struktur data <strong>Binary Search Tree (BST)</strong> berfungsi sebagai indeks kalender kegiatan dengan key <code>tanggal</code> bertipe integer (<code>YYYYMMDD</code>) dan pointer <code>ptrKegiatan</code> (<code>adrChild</code>) yang langsung menunjuk ke node <code>ElmKegiatan</code> di MLL-01. Aturan penyisipan menetapkan bahwa tanggal lebih kecil masuk ke <em>subtree</em> kiri (<code>tanggal &lt; root-&gt;tanggal</code>), sedangkan tanggal yang lebih besar <strong>atau sama (key kembar)</strong> masuk ke <em>subtree</em> kanan (<code>tanggal &gt;= root-&gt;tanggal</code>). Seluruh fungsi BST (penyisipan, pencarian, penghapusan, traversal, statistik, dan pencarian rentang tanggal) diimplementasikan secara <strong>rekursif</strong>.
+</p>
+
+<div class="diagram-box" style="page-break-inside: avoid;">
+  <svg width="620" height="255" viewBox="0 0 620 255" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Times New Roman', Times, serif; font-size: 9px;">
+    <defs>
+      <marker id="arrowBlack" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+        <polygon points="0 0, 7 2.5, 0 5" fill="#000000"/>
+      </marker>
+    </defs>
+
+    <!-- Outer frame -->
+    <rect x="2" y="2" width="616" height="251" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="310" y="19" text-anchor="middle" font-weight="bold" font-size="11.5" fill="#000000">Rancangan Binary Search Tree (BST) Kalender Kegiatan (Key: Tanggal YYYYMMDD)</text>
+    <line x1="2" y1="27" x2="618" y2="27" stroke="#000000" stroke-width="0.8"/>
+
+    <!-- rootBST pointer -->
+    <rect x="165" y="42" width="54" height="22" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="192" y="56" text-anchor="middle" font-weight="bold">rootBST</text>
+    <line x1="219" y1="53" x2="244" y2="53" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+
+    <!-- Root: 20261115 | KEG-02 -->
+    <rect x="246" y="38" width="150" height="30" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="246" y1="50" x2="396" y2="50" stroke="#000000" stroke-width="0.8"/>
+    <line x1="270" y1="38" x2="270" y2="68" stroke="#000000" stroke-width="0.8"/>
+    <line x1="322" y1="38" x2="322" y2="68" stroke="#000000" stroke-width="0.8"/>
+    <line x1="372" y1="38" x2="372" y2="68" stroke="#000000" stroke-width="0.8"/>
+    <text x="258" y="47" text-anchor="middle" font-size="7.5">left</text>
+    <text x="296" y="47" text-anchor="middle" font-size="7.5">tanggal</text>
+    <text x="347" y="47" text-anchor="middle" font-size="7.5">ptrKegiatan</text>
+    <text x="384" y="47" text-anchor="middle" font-size="7.5">right</text>
+    <text x="296" y="62" text-anchor="middle" font-weight="bold">20261115</text>
+    <text x="347" y="62" text-anchor="middle">KEG-02</text>
+
+    <!-- Arrows from Root -->
+    <line x1="258" y1="68" x2="155" y2="103" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+    <text x="190" y="84" font-size="8.5">&lt; root</text>
+    <line x1="384" y1="68" x2="465" y2="103" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+    <text x="435" y="84" font-size="8.5">&gt;= root</text>
+
+    <!-- Level 2 Left: 20261105 | KEG-01 -->
+    <rect x="68" y="105" width="150" height="30" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="68" y1="117" x2="218" y2="117" stroke="#000000" stroke-width="0.8"/>
+    <line x1="92" y1="105" x2="92" y2="135" stroke="#000000" stroke-width="0.8"/>
+    <line x1="144" y1="105" x2="144" y2="135" stroke="#000000" stroke-width="0.8"/>
+    <line x1="194" y1="105" x2="194" y2="135" stroke="#000000" stroke-width="0.8"/>
+    <text x="80" y="114" text-anchor="middle" font-size="7.5">left</text>
+    <text x="118" y="114" text-anchor="middle" font-size="7.5">tanggal</text>
+    <text x="169" y="114" text-anchor="middle" font-size="7.5">ptrKegiatan</text>
+    <text x="206" y="114" text-anchor="middle" font-size="7.5">right</text>
+    <text x="80" y="129" text-anchor="middle">/</text>
+    <text x="118" y="129" text-anchor="middle" font-weight="bold">20261105</text>
+    <text x="169" y="129" text-anchor="middle">KEG-01</text>
+
+    <!-- Level 2 Right: 20261125 | KEG-03 -->
+    <rect x="382" y="105" width="150" height="30" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="382" y1="117" x2="532" y2="117" stroke="#000000" stroke-width="0.8"/>
+    <line x1="406" y1="105" x2="406" y2="135" stroke="#000000" stroke-width="0.8"/>
+    <line x1="458" y1="105" x2="458" y2="135" stroke="#000000" stroke-width="0.8"/>
+    <line x1="508" y1="105" x2="508" y2="135" stroke="#000000" stroke-width="0.8"/>
+    <text x="394" y="114" text-anchor="middle" font-size="7.5">left</text>
+    <text x="432" y="114" text-anchor="middle" font-size="7.5">tanggal</text>
+    <text x="483" y="114" text-anchor="middle" font-size="7.5">ptrKegiatan</text>
+    <text x="520" y="114" text-anchor="middle" font-size="7.5">right</text>
+    <text x="432" y="129" text-anchor="middle" font-weight="bold">20261125</text>
+    <text x="483" y="129" text-anchor="middle">KEG-03</text>
+
+    <!-- Arrows to Level 3 -->
+    <line x1="206" y1="135" x2="206" y2="168" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+    <line x1="394" y1="135" x2="375" y2="168" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+    <line x1="520" y1="135" x2="535" y2="168" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+
+    <!-- Level 3a: 20261110 | KEG-04 -->
+    <rect x="128" y="170" width="144" height="30" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="128" y1="182" x2="272" y2="182" stroke="#000000" stroke-width="0.8"/>
+    <line x1="150" y1="170" x2="150" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <line x1="200" y1="170" x2="200" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <line x1="250" y1="170" x2="250" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <text x="139" y="179" text-anchor="middle" font-size="7.5">left</text>
+    <text x="175" y="179" text-anchor="middle" font-size="7.5">tanggal</text>
+    <text x="225" y="179" text-anchor="middle" font-size="7.5">ptrKegiatan</text>
+    <text x="261" y="179" text-anchor="middle" font-size="7.5">right</text>
+    <text x="139" y="194" text-anchor="middle">/</text>
+    <text x="175" y="194" text-anchor="middle" font-weight="bold">20261110</text>
+    <text x="225" y="194" text-anchor="middle">KEG-04</text>
+    <text x="261" y="194" text-anchor="middle">/</text>
+
+    <!-- Level 3b: 20261120 | KEG-05 -->
+    <rect x="294" y="170" width="144" height="30" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="294" y1="182" x2="438" y2="182" stroke="#000000" stroke-width="0.8"/>
+    <line x1="316" y1="170" x2="316" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <line x1="366" y1="170" x2="366" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <line x1="416" y1="170" x2="416" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <text x="305" y="179" text-anchor="middle" font-size="7.5">left</text>
+    <text x="341" y="179" text-anchor="middle" font-size="7.5">tanggal</text>
+    <text x="391" y="179" text-anchor="middle" font-size="7.5">ptrKegiatan</text>
+    <text x="427" y="179" text-anchor="middle" font-size="7.5">right</text>
+    <text x="305" y="194" text-anchor="middle">/</text>
+    <text x="341" y="194" text-anchor="middle" font-weight="bold">20261120</text>
+    <text x="391" y="194" text-anchor="middle">KEG-05</text>
+    <text x="427" y="194" text-anchor="middle">/</text>
+
+    <!-- Level 3c: 20261125 | KEG-06 (Key Kembar) -->
+    <rect x="460" y="170" width="144" height="30" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="460" y1="182" x2="604" y2="182" stroke="#000000" stroke-width="0.8"/>
+    <line x1="482" y1="170" x2="482" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <line x1="532" y1="170" x2="532" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <line x1="582" y1="170" x2="582" y2="200" stroke="#000000" stroke-width="0.8"/>
+    <text x="471" y="179" text-anchor="middle" font-size="7.5">left</text>
+    <text x="507" y="179" text-anchor="middle" font-size="7.5">tanggal</text>
+    <text x="557" y="179" text-anchor="middle" font-size="7.5">ptrKegiatan</text>
+    <text x="593" y="179" text-anchor="middle" font-size="7.5">right</text>
+    <text x="471" y="194" text-anchor="middle">/</text>
+    <text x="507" y="194" text-anchor="middle" font-weight="bold">20261125</text>
+    <text x="557" y="194" text-anchor="middle">KEG-06</text>
+    <text x="593" y="194" text-anchor="middle">/</text>
+    <text x="532" y="213" text-anchor="middle" font-size="8" font-style="italic">(Key Kembar -&gt; Subtree Kanan)</text>
+
+    <!-- Legend -->
+    <rect x="14" y="224" width="592" height="20" fill="#ffffff" stroke="#000000" stroke-width="0.8"/>
+    <line x1="26" y1="234" x2="60" y2="234" stroke="#000000" stroke-width="1" marker-end="url(#arrowBlack)"/>
+    <text x="68" y="237" font-size="8.5">Garis utuh: left / right / rootBST</text>
+    <text x="242" y="237" font-size="8.5">Key kembar (tanggal &gt;= node-&gt;tanggal) masuk subtree kanan</text>
+    <text x="520" y="237" font-size="8.5" font-weight="bold">/  =  nullptr</text>
+  </svg>
+  <div class="caption" style="margin-top: 6px;">Gambar 1.2 Rancangan Struktur Blok Memori Binary Search Tree (BST) Kalender Kegiatan</div>
+</div>
+
+<h2 class="subbab">1.3 Daftar Fitur yang Diimplementasikan</h2>
+<p>Seluruh fitur wajib dan fitur saran opsional pada Topik 6 telah diimplementasikan dan terintegrasi dalam menu interaktif:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">Kategori</th>
+      <th style="width: 30%;">Nama Fitur / Subprogram</th>
+      <th style="width: 52%;">Deskripsi Fungsional</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Operasi Dasar MLL-01</td>
+      <td><code>insertFirstRelawan</code>, <code>insertLastKegiatan</code>, <code>insertFirstRelasi</code>, <code>findRelawan</code>, <code>findKegiatan</code>, <code>isBerelasi</code>, <code>deleteRelasi</code>, <code>deleteRelawan</code>, <code>deleteKegiatan</code>, <code>showAllData</code></td>
+      <td>Manajemen penuh data relawan (parent), kegiatan (child), dan partisipasi (relasi) beserta pembersihan pointer berantai saat penghapusan.</td>
+    </tr>
+    <tr>
+      <td>Operasi Dasar BST (Rekursif)</td>
+      <td><code>insertBST</code>, <code>searchBST</code>, <code>searchSemuaTanggalBST</code>, <code>deleteBST</code>, <code>inOrder</code>, <code>preOrder</code>, <code>postOrder</code>, <code>statBST</code></td>
+      <td>Pengelolaan indeks kalender kegiatan secara rekursif, menangani kasus penghapusan daun, 1 anak, dan 2 anak (<em>in-order successor</em>), serta statistik tinggi pohon, total node, tanggal awal &amp; akhir.</td>
+    </tr>
+    <tr>
+      <td>Fitur Khusus 1 (Wajib)</td>
+      <td><code>daftarRelawanKeKegiatan</code></td>
+      <td>Mendaftarkan relawan ke kegiatan dengan validasi ganda: memastikan sisa kuota <code>terdaftar &lt; kebutuhanRelawan</code>, belum terdaftar ganda, dan tidak ada bentrok jadwal di tanggal yang sama (<code>hasJadwalBentrok</code>).</td>
+    </tr>
+    <tr>
+      <td>Fitur Khusus 2 (Wajib)</td>
+      <td><code>tampilKegiatanRentangTanggal</code></td>
+      <td>Menelusuri BST secara <em>in-order</em> dengan pemangkasan cabang (<em>pruning</em>) untuk menampilkan kegiatan dalam rentang <code>[tglAwal..tglAkhir]</code> beserta jumlah relawan terdaftar.</td>
+    </tr>
+    <tr>
+      <td>Fitur Khusus 3 (Wajib)</td>
+      <td><code>tampilKegiatanKurangDanRekomendasi</code></td>
+      <td>Menampilkan kegiatan yang belum memenuhi kebutuhan relawan beserta rekomendasi relawan dengan keahlian yang sesuai (<em>case-insensitive</em>), belum terdaftar di kegiatan tersebut, dan bebas bentrok jadwal.</td>
+    </tr>
+    <tr>
+      <td>Fitur Khusus 4 (Wajib)</td>
+      <td><code>tampilRelawanJamTerbanyak</code></td>
+      <td>Menjumlahkan <code>jamKontribusi</code> dari seluruh relasi tiap relawan dan menampilkan relawan dengan total jam tertinggi (mendukung kondisi nilai seri).</td>
+    </tr>
+    <tr>
+      <td>Fitur Saran 1 (Opsional)</td>
+      <td><code>cetakSertifikatRelawan</code></td>
+      <td>Mencetak sertifikat apresiasi berbasis teks bagi seluruh relawan yang memiliki total jam kontribusi melebihi atau sama dengan batas minimal yang ditentukan.</td>
+    </tr>
+    <tr>
+      <td>Fitur Saran 2 (Opsional)</td>
+      <td><code>notifikasiPembatalanKegiatan</code></td>
+      <td>Menampilkan pemberitahuan pembatalan kepada seluruh relawan terdaftar sebelum menghapus kegiatan secara sinkron dari MLL dan BST.</td>
+    </tr>
+    <tr>
+      <td>Fitur Saran 3 (Opsional)</td>
+      <td><code>rekapKegiatanPerLokasi</code></td>
+      <td>Menghitung dan menampilkan rekapitulasi jumlah kegiatan sosial pada setiap lokasi secara unik tanpa menggunakan struktur STL (<code>map</code>/<code>vector</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="subbab">1.4 Ringkasan Hasil Pengujian Program</h2>
+<p>
+  Program dikompilasi menggunakan <code>g++ (MinGW-W64 14.2.0) -Wall -Wextra -std=c++17</code> tanpa satupun galat maupun peringatan (<em>zero warnings</em>), serta diverifikasi nihil penggunaan pernyataan <code>break</code>. Berikut adalah cuplikan hasil pengujian skenario utama pada data dummy (5 relawan, 6 kegiatan termasuk tanggal kembar <code>20261125</code>):
+</p>
+
+<pre class="code-block">[Uji Validasi Kuota Penuh - Menu 3 (REL-05 ke KEG-01, kuota 2/2)]
+[GAGAL] Kuota relawan untuk kegiatan 'Baksos Desa Sukamaju' sudah penuh (2/2).
+
+[Uji Validasi Bentrok Tanggal - Menu 3 (REL-01 ke KEG-06 tgl 25-11-2026)]
+[GAGAL] Jadwal bentrok! Relawan Budi Santoso sudah terdaftar pada kegiatan lain di tanggal 25-11-2026.
+
+[Uji Pencarian Rentang Tanggal BST - Menu 4 (20261110 s.d. 20261125)]
+  1. 10-11-2026 (20261110) | [KEG-04] Posko Kesehatan Gratis | Lokasi: Cimahi  | Terdaftar: 1/2
+  2. 15-11-2026 (20261115) | [KEG-02] Tanam Pohon Citarum    | Lokasi: Bandung | Terdaftar: 2/3
+  3. 20-11-2026 (20261120) | [KEG-05] Bagi Sembako Panti     | Lokasi: Jakarta | Terdaftar: 1/4
+  4. 25-11-2026 (20261125) | [KEG-03] Donor Darah Kampus     | Lokasi: Bandung | Terdaftar: 1/3
+  5. 25-11-2026 (20261125) | [KEG-06] Kelas Literasi Anak    | Lokasi: Garut   | Terdaftar: 1/2
+Total ditemukan: 5 kegiatan.
+
+[Uji Pembatalan Kegiatan (Root BST 2 Anak) - Menu 9 -&gt; 3 (KEG-02)]
+=== PEMBERITAHUAN PEMBATALAN KEGIATAN ===
+Kegiatan [KEG-02] Tanam Pohon Citarum (15-11-2026, Bandung) DIBATALKAN.
+  -&gt; [NOTIF] Yth. Siti Rahma (REL-02, Jakarta): Jadwal Anda pada 15-11-2026 telah dibatalkan.
+  -&gt; [NOTIF] Yth. Budi Santoso (REL-01, Bandung): Jadwal Anda pada 15-11-2026 telah dibatalkan.
+[BERHASIL] Kegiatan 'KEG-02' telah dihapus dari MLL dan BST Kalender.
+(Setelah penghapusan, In-Order BST tetap terurut dengan 5 node dan root baru KEG-05).</pre>
+
+<!-- ==================== BAB II ==================== -->
+<div class="page-break"></div>
+<h1 class="bab">BAB II<br>TANTANGAN DAN SOLUSI DALAM PENGEMBANGAN</h1>
+
+<p>
+  Selama proses perancangan dan implementasi sistem dari Tahap 1 hingga Tahap 2 (Final), tim pengembang menghadapi sejumlah tantangan teknis yang spesifik terhadap integrasi MLL-01 dan BST dalam bahasa C++ murni. Tabel berikut merangkum tantangan yang dihadapi beserta solusi yang diterapkan:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 6%;">No.</th>
+      <th style="width: 34%;">Tantangan yang Dihadapi</th>
+      <th style="width: 60%;">Solusi yang Diterapkan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align:center;">1</td>
+      <td><strong>Sinkronisasi Penghapusan Data antara MLL-01 dan BST (<em>Dangling Pointer</em>)</strong><br>Node BST menyimpan pointer <code>ptrKegiatan</code> yang menunjuk langsung ke <code>ElmKegiatan</code> di MLL. Jika node child langsung di-<code>delete</code> sebelum node BST dihapus, akan terjadi <em>dangling pointer</em>.</td>
+      <td>Prosedur <code>deleteKegiatan</code> melepaskan seluruh relasi pada setiap parent dan melepas node child dari <code>ListKegiatan</code>, lalu mengembalikan pointer <code>deletedChild</code> via parameter referensi (<code>adrChild &amp;deletedChild</code>). Caller kemudian memanggil <code>deleteBST</code> menggunakan <code>deletedChild</code> sebelum akhirnya membebaskan memori dengan <code>delete deletedChild</code>.</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">2</td>
+      <td><strong>Penanganan Key Tanggal Kembar pada BST saat Penghapusan &amp; Pencarian Rentang</strong><br>Dua kegiatan berbeda dapat jatuh pada tanggal yang sama (misal <code>KEG-03</code> dan <code>KEG-06</code> pada <code>20261125</code>). Penghapusan hanya berdasarkan key tanggal berisiko menghapus kegiatan yang salah.</td>
+      <td>Menerapkan aturan konsisten <code>tanggal &gt;= root-&gt;tanggal</code> masuk ke <em>subtree</em> kanan. Pada <code>deleteBST</code>, pencocokan dilakukan terhadap <code>tanggal</code> sekaligus identitas pointer <code>root-&gt;ptrKegiatan == targetChild</code>; jika tanggal sama namun pointer berbeda, rekursi dilanjutkan ke <em>subtree</em> kanan. Pada <code>tampilKegiatanRentangTanggal</code>, <em>pruning</em> kanan menggunakan syarat <code>root-&gt;tanggal &lt;= tglAkhir</code> agar seluruh key kembar pada batas akhir tetap tertelusuri.</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">3</td>
+      <td><strong>Larangan Penggunaan <code>break</code> dan <code>return</code> di Dalam Perulangan</strong><br>Menu interaktif dan fungsi pencarian linear pada linked list umumnya menggunakan <code>switch-case</code> dengan <code>break</code> atau <em>early return</em> di dalam loop.</td>
+      <td>Mengganti seluruh struktur <code>switch-case</code> dengan percabangan <code>if / else if / else</code>, serta mengendalikan setiap perulangan <code>while</code> menggunakan variabel boolean penanda (<code>bool ditemukan = false;</code>, <code>bool selesai = false;</code>) sehingga setiap fungsi memiliki satu titik keluaran (<em>single exit point</em>) yang bersih.</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">4</td>
+      <td><strong>Implementasi Rekap per Lokasi &amp; Pencocokan Keahlian Tanpa Library STL</strong><br>Tanpa <code>std::map</code>, <code>std::set</code>, atau <code>std::vector</code>, pengelompokan lokasi unik pada <code>rekapKegiatanPerLokasi</code> tidak bisa menggunakan tabel hash siap pakai.</td>
+      <td>Menggunakan teknik pemindaian dua penunjuk (<em>look-back pointer</em>) pada <code>ListKegiatan</code>: sebelum menghitung frekuensi suatu lokasi pada node <code>C</code>, pointer bantu <code>cek</code> menelusuri dari <code>LK.first</code> hingga sebelum <code>C</code> untuk memastikan lokasi belum pernah dihitung. Perbandingan huruf kecil/besar ditangani dengan fungsi utilitas mandiri <code>toLowerStr</code>.</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">5</td>
+      <td><strong>Konversi Operasi BST ke Pendekatan Rekursif Penuh</strong><br>Pada asistensi Tahap 1, asisten praktikum menyarankan implementasi BST secara rekursif agar logika pemeliharaan pointer lebih ringkas dan mudah dipahami.</td>
+      <td>Seluruh operasi BST (<code>insertBST</code>, <code>searchBST</code>, <code>searchSemuaTanggalBST</code>, <code>deleteBST</code>, <code>inOrder</code>, <code>preOrder</code>, <code>postOrder</code>, <code>findMinBST</code>, <code>findMaxBST</code>, <code>heightBST</code>, <code>countNodeBST</code>, <code>tampilKegiatanRentangTanggal</code>, dan <code>deleteAllBST</code>) ditulis secara rekursif dengan basis kondisi <code>root == nullptr</code> yang eksplisit.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== BAB III ==================== -->
+<h1 class="bab">BAB III<br>KESIMPULAN DAN REKOMENDASI</h1>
+
+<h2 class="subbab">3.1 Kesimpulan</h2>
+<ol>
+  <li>Aplikasi <strong>Sistem Manajemen Kegiatan Relawan Sosial</strong> (Topik 6) telah berhasil dirancang, diimplementasikan secara modular (<code>mll.h</code>, <code>mll.cpp</code>, <code>bst.h</code>, <code>bst.cpp</code>, <code>main.cpp</code>), dan diuji dengan hasil yang sesuai seluruh spesifikasi fungsional.</li>
+  <li>Penerapan <strong>Multi Linked List Model MLL-01</strong> terbukti efektif untuk mengelola relasi banyak-ke-banyak antara relawan dan kegiatan sosial. Penempatan list relasi di dalam node parent mempermudah validasi bentrok tanggal dan perhitungan total jam kontribusi tiap relawan.</li>
+  <li>Integrasi <strong>Binary Search Tree (BST) rekursif</strong> dengan key tanggal <code>YYYYMMDD</code> memungkinkan penampilan kalender terurut secara kronologis melalui traversal <em>in-order</em> serta mempercepat pencarian rentang tanggal melalui pemangkasan cabang (<em>pruning</em>), termasuk penanganan key kembar yang akurat.</li>
+  <li>Seluruh aturan teknis pengembangan&mdash;termasuk larangan penggunaan <code>break</code>, nihil <code>return</code> di dalam perulangan, tanpa library STL, serta manajemen pembersihan memori dinamis saat program berakhir&mdash;telah dipenuhi sepenuhnya.</li>
+</ol>
+
+<h2 class="subbab">3.2 Rekomendasi Pengembangan Selanjutnya</h2>
+<ol>
+  <li><strong>Penyeimbangan Pohon (<em>Self-Balancing BST / AVL Tree</em>):</strong> Apabila data kegiatan dimasukkan secara berurutan berdasarkan tanggal dalam jumlah besar, BST standar dapat menjadi condong (<em>skewed</em>) sehingga kompleksitas pencarian menurun ke <em>O</em>(<em>n</em>). Penggunaan AVL Tree atau Red-Black Tree direkomendasikan agar tinggi pohon tetap terjaga pada <em>O</em>(log <em>n</em>).</li>
+  <li><strong>Persistensi Data ke Berkas Eksternal:</strong> Menambahkan fitur simpan dan muat data ke file teks/CSV menggunakan <code>&lt;fstream&gt;</code> agar data relawan, kegiatan, dan riwayat partisipasi tetap tersimpan setelah aplikasi ditutup.</li>
+  <li><strong>Peningkatan Antarmuka Pengguna:</strong> Mengembangkan antarmuka berbasis tabel terformat atau antarmuka grafis (GUI/Web) agar pengelolaan jadwal dan pencetakan sertifikat relawan dapat digunakan secara langsung oleh pengurus komunitas sosial di lapangan.</li>
+</ol>
+
+<!-- ==================== BAB IV ==================== -->
+<h1 class="bab">BAB IV<br>LINK REPOSITORY GITHUB</h1>
+
+<div class="github-box">
+  <p style="margin-bottom: 6px;"><strong>Tautan Repository GitHub Proyek:</strong></p>
+  <p style="margin-bottom: 0;">
+    https://github.com/nrj123k/tubes-std-relawan-kegiatan-sosial
+  </p>
+</div>
+
+<p>Daftar berkas yang disertakan pada repository GitHub:</p>
+<ul>
+  <li><code>mll.h</code> &amp; <code>mll.cpp</code> &mdash; Deklarasi dan implementasi ADT Multi Linked List (MLL-01) serta fungsionalitas khusus &amp; saran Topik 6.</li>
+  <li><code>bst.h</code> &amp; <code>bst.cpp</code> &mdash; Deklarasi dan implementasi ADT Binary Search Tree (BST) rekursif kalender kegiatan.</li>
+  <li><code>main.cpp</code> &mdash; Program utama, menu interaktif tanpa <code>break</code>, pemuat data dummy, dan pembersihan memori.</li>
+  <li><code>README.md</code> &amp; <code>.gitignore</code> &mdash; Dokumentasi proyek dan panduan kompilasi C++.</li>
+  <li><code>Laporan_Tubes_Tahap2_Kelompok_dikici.pdf</code> &mdash; Dokumen laporan final Tugas Besar Tahap 2.</li>
+</ul>
+
+<!-- ==================== DAFTAR REFERENSI ==================== -->
+<h1 class="bab">DAFTAR REFERENSI</h1>
+
+<div class="ref-list">
+  <p>[1] Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to Algorithms</em> (4th ed.). Cambridge, MA: MIT Press.</p>
+  <p>[2] Malik, D. S. (2018). <em>Data Structures Using C++</em> (2nd ed.). Boston, MA: Cengage Learning.</p>
+  <p>[3] Weiss, M. A. (2014). <em>Data Structures and Algorithm Analysis in C++</em> (4th ed.). Boston, MA: Pearson Education.</p>
+  <p>[4] Tim Dosen Mata Kuliah Struktur Data. (2026). <em>Modul Praktikum &amp; Panduan Tugas Besar Struktur Data: Multi Linked List (MLL-01) dan Binary Search Tree (BST)</em>. Program Studi S1 Informatika, Fakultas Informatika, Telkom University.</p>
+  <p>[5] cppreference.com. (2026). <em>C++ Reference &mdash; Dynamic Memory Management, Pointers, and Standard Input/Output Library</em>. Diakses dari https://en.cppreference.com/w/cpp.</p>
+</div>
+
+</body>
+</html>
