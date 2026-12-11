@@ -6,14 +6,14 @@ Aplikasi berbasis console (C++) yang mengimplementasikan **Multi Linked List Mod
 
 | No | Nama Lengkap | NIM | Pembagian Tugas |
 | :-: | :--- | :---: | :--- |
-| 1 | Naufal Rofif Jauhari | 103012500363 | Perancangan & Implementasi ADT MLL-01 (`mll.h`, `mll.cpp`) |
-| 2 | Melvin Ivander | 103012500143 | Perancangan & Implementasi ADT BST Rekursif (`bst.h`, `bst.cpp`) |
+| 1 | Naufal Rofif Jauhari | 103012500363 | Perancangan & Implementasi ADT MLL-01 (`tubes.h`, `tubes.cpp`) |
+| 2 | Melvin Ivander | 103012500143 | Perancangan & Implementasi ADT BST Rekursif (`tubes.h`, `tubes.cpp`) |
 | 3 | Affan Mangi Layana | 103012500368 | Fungsionalitas Khusus Topik 6, Fitur Saran, & Menu Utama (`main.cpp`) |
 
 ## Struktur File
 
-- `mll.h` & `mll.cpp`: Implementasi ADT Multi Linked List MLL-01 (`ListRelawan` parent dengan *insert first*, `ListKegiatan` child dengan *insert last*, `ElmRelasi` dengan *insert first*) beserta fitur khusus & fitur saran.
-- `bst.h` & `bst.cpp`: Implementasi ADT Binary Search Tree (BST) rekursif untuk kalender kegiatan berdasarkan key tanggal (`YYYYMMDD`), mendukung key kembar ke subtree kanan dan *range search* dengan *pruning*.
+- `tubes.h`: Header gabungan ADT Multi Linked List MLL-01 dan Binary Search Tree (BST) rekursif.
+- `tubes.cpp`: Implementasi gabungan ADT MLL-01 (parent *insert first*, child *insert last*, relasi *insert first*), BST rekursif (key tanggal `YYYYMMDD`, key kembar ke subtree kanan, *range search* dengan *pruning*), fungsionalitas khusus Topik 6, dan fitur saran.
 - `main.cpp`: Antarmuka menu interaktif berbasis `while` tanpa `break`, validasi input, pemuat data dummy awal, dan pembersihan memori dinamis.
 - `Laporan_Tubes_Tahap2_Kelompok_dikici.pdf`: Laporan Final Tugas Besar Tahap 2.
 
@@ -32,6 +32,6 @@ Aplikasi berbasis console (C++) yang mengimplementasikan **Multi Linked List Mod
 ## Cara Kompilasi & Menjalankan
 
 ```bash
-g++ -Wall -Wextra -std=c++17 main.cpp mll.cpp bst.cpp -o tubes_relawan.exe
+g++ -Wall -Wextra -std=c++17 main.cpp tubes.cpp -o tubes_relawan.exe
 ./tubes_relawan.exe
 ```

@@ -1,5 +1,4 @@
-#include "mll.h"
-#include "bst.h"
+#include "tubes.h"
 
 // ==================== PROSEDUR BANTU INPUT ====================
 void bersihkanBufferInput() {
