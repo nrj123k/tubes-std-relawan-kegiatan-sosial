@@ -2,6 +2,8 @@
 
 // helper input
 void bersihkanBufferInput() {
+    /* I.S. Stream cin mungkin menyisakan karakter atau dalam kondisi fail
+       F.S. Stream cin bersih dan siap menerima input baris berikutnya */
     if (cin.fail()) {
         cin.clear();
     }
@@ -10,6 +12,8 @@ void bersihkanBufferInput() {
 }
 
 bool validasiFormatTanggal(int tanggal) {
+    /* I.S. tanggal terdefinisi
+       F.S. Mengembalikan true jika tanggal valid dalam format YYYYMMDD */
     bool valid = false;
     int tahun = tanggal / 10000;
     int bulan = (tanggal / 100) % 100;
@@ -23,6 +27,8 @@ bool validasiFormatTanggal(int tanggal) {
 
 // tambah kegiatan ke MLL & BST
 bool tambahKegiatanTerintegrasi(ListKegiatan &LK, adrBST &rootBST, Kegiatan dataBaru) {
+    /* I.S. LK, rootBST, dan dataBaru terdefinisi
+       F.S. Jika valid, dataBaru ditambahkan ke ListKegiatan dan BST Kalender lalu mengembalikan true */
     bool sukses = false;
     if (findKegiatan(LK, dataBaru.kodeKegiatan) != nullptr) {
         cout << "[GAGAL] Kode kegiatan '" << dataBaru.kodeKegiatan << "' sudah terdaftar.\n";
@@ -43,6 +49,8 @@ bool tambahKegiatanTerintegrasi(ListKegiatan &LK, adrBST &rootBST, Kegiatan data
 
 // data dummy
 void muatDataDummy(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
+    /* I.S. LR, LK, dan rootBST kosong
+       F.S. LR, LK, dan rootBST terisi data awal relawan, kegiatan, dan relasi */
     // relawan
     Relawan r1 = {"REL-01", "Budi Santoso", "Bandung", "Medis"};
     Relawan r2 = {"REL-02", "Siti Rahma", "Jakarta", "Logistik"};
@@ -83,6 +91,8 @@ void muatDataDummy(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
 
 // hapus memori
 void bersihkanSemuaMemori(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
+    /* I.S. LR, LK, dan rootBST mungkin terisi node dinamis
+       F.S. Seluruh memori BST, relasi, relawan, dan kegiatan telah dibebaskan */
     deleteAllBST(rootBST);
 
     adrParent P = LR.first;
@@ -111,6 +121,8 @@ void bersihkanSemuaMemori(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
 
 // menu utama
 void tampilkanMenuUtama() {
+    /* I.S. Sembarang
+       F.S. Daftar pilihan menu utama ditampilkan ke layar */
     cout << "\n==========================================================\n";
     cout << "          SISTEM MANAJEMEN KEGIATAN RELAWAN SOSIAL        \n";
     cout << "        (Multi Linked List MLL-01 & Binary Search Tree)   \n";

@@ -3,6 +3,8 @@
 
 // helper string & tanggal
 string toLowerStr(string s) {
+    /* I.S. s terdefinisi
+       F.S. Mengembalikan string s dalam huruf kecil seluruhnya */
     string hasil = s;
     int i = 0;
     int panjang = (int)hasil.length();
@@ -16,6 +18,8 @@ string toLowerStr(string s) {
 }
 
 string formatTanggal(int tanggal) {
+    /* I.S. tanggal berformat integer YYYYMMDD
+       F.S. Mengembalikan string tanggal berformat DD-MM-YYYY */
     int tahun = tanggal / 10000;
     int bulan = (tanggal / 100) % 100;
     int hari = tanggal % 100;
@@ -35,15 +39,21 @@ string formatTanggal(int tanggal) {
 
 // inisialisasi MLL
 void createListRelawan(ListRelawan &LR) {
+    /* I.S. Sembarang
+       F.S. Terbentuk ListRelawan kosong (LR.first = nullptr) */
     LR.first = nullptr;
 }
 
 void createListKegiatan(ListKegiatan &LK) {
+    /* I.S. Sembarang
+       F.S. Terbentuk ListKegiatan kosong (LK.first = nullptr, LK.last = nullptr) */
     LK.first = nullptr;
     LK.last = nullptr;
 }
 
 adrParent allocateRelawan(Relawan data) {
+    /* I.S. data relawan terdefinisi
+       F.S. Mengembalikan alamat node ElmRelawan baru berisi data */
     adrParent P = new ElmRelawan;
     P->info = data;
     P->firstRelasi = nullptr;
@@ -52,6 +62,8 @@ adrParent allocateRelawan(Relawan data) {
 }
 
 adrChild allocateKegiatan(Kegiatan data) {
+    /* I.S. data kegiatan terdefinisi
+       F.S. Mengembalikan alamat node ElmKegiatan baru berisi data */
     adrChild C = new ElmKegiatan;
     C->info = data;
     C->next = nullptr;
@@ -59,6 +71,8 @@ adrChild allocateKegiatan(Kegiatan data) {
 }
 
 adrRelasi allocateRelasi(string peran, int jamKontribusi, adrChild ptrKegiatan) {
+    /* I.S. peran, jamKontribusi, dan ptrKegiatan terdefinisi
+       F.S. Mengembalikan alamat node ElmRelasi baru yang menunjuk ke ptrKegiatan */
     adrRelasi R = new ElmRelasi;
     R->peran = peran;
     R->jamKontribusi = jamKontribusi;
@@ -69,6 +83,8 @@ adrRelasi allocateRelasi(string peran, int jamKontribusi, adrChild ptrKegiatan) 
 
 // operasi MLL
 void insertFirstRelawan(ListRelawan &LR, adrParent P) {
+    /* I.S. LR mungkin kosong, P terdefinisi
+       F.S. P ditambahkan sebagai elemen pertama pada ListRelawan LR */
     if (P != nullptr) {
         if (LR.first == nullptr) {
             LR.first = P;
@@ -80,6 +96,8 @@ void insertFirstRelawan(ListRelawan &LR, adrParent P) {
 }
 
 void insertLastKegiatan(ListKegiatan &LK, adrChild C) {
+    /* I.S. LK mungkin kosong, C terdefinisi
+       F.S. C ditambahkan sebagai elemen terakhir pada ListKegiatan LK */
     if (C != nullptr) {
         if (LK.first == nullptr) {
             LK.first = C;
@@ -92,6 +110,8 @@ void insertLastKegiatan(ListKegiatan &LK, adrChild C) {
 }
 
 void insertFirstRelasi(adrParent &P, adrRelasi R) {
+    /* I.S. P dan R terdefinisi, list relasi P mungkin kosong
+       F.S. R ditambahkan sebagai elemen pertama pada list relasi milik P */
     if (P != nullptr && R != nullptr) {
         if (P->firstRelasi == nullptr) {
             P->firstRelasi = R;
@@ -103,6 +123,8 @@ void insertFirstRelasi(adrParent &P, adrRelasi R) {
 }
 
 adrParent findRelawan(ListRelawan LR, string idRelawan) {
+    /* I.S. LR mungkin kosong, idRelawan terdefinisi
+       F.S. Mengembalikan alamat node Relawan jika ditemukan, nullptr jika tidak ada */
     adrParent P = LR.first;
     adrParent hasil = nullptr;
     bool ditemukan = false;
@@ -119,6 +141,8 @@ adrParent findRelawan(ListRelawan LR, string idRelawan) {
 }
 
 adrChild findKegiatan(ListKegiatan LK, string kodeKegiatan) {
+    /* I.S. LK mungkin kosong, kodeKegiatan terdefinisi
+       F.S. Mengembalikan alamat node Kegiatan jika ditemukan, nullptr jika tidak ada */
     adrChild C = LK.first;
     adrChild hasil = nullptr;
     bool ditemukan = false;
@@ -135,6 +159,8 @@ adrChild findKegiatan(ListKegiatan LK, string kodeKegiatan) {
 }
 
 bool isBerelasi(adrParent P, adrChild C) {
+    /* I.S. P dan C terdefinisi
+       F.S. Mengembalikan true jika relawan P terdaftar pada kegiatan C, false jika tidak */
     bool ketemu = false;
     if (P != nullptr && C != nullptr) {
         adrRelasi R = P->firstRelasi;
@@ -150,6 +176,8 @@ bool isBerelasi(adrParent P, adrChild C) {
 }
 
 bool hasJadwalBentrok(adrParent P, int tanggal) {
+    /* I.S. P dan tanggal terdefinisi
+       F.S. Mengembalikan true jika relawan P sudah memiliki kegiatan pada tanggal tersebut */
     bool bentrok = false;
     if (P != nullptr) {
         adrRelasi R = P->firstRelasi;
@@ -165,6 +193,8 @@ bool hasJadwalBentrok(adrParent P, int tanggal) {
 }
 
 void deleteRelasi(adrParent &P, adrChild C, bool &berhasil) {
+    /* I.S. P dan C terdefinisi
+       F.S. Jika relasi P ke C ditemukan, node relasi dihapus dan berhasil = true */
     berhasil = false;
     if (P != nullptr && C != nullptr && P->firstRelasi != nullptr) {
         adrRelasi R = P->firstRelasi;
@@ -195,6 +225,8 @@ void deleteRelasi(adrParent &P, adrChild C, bool &berhasil) {
 }
 
 void deleteRelawan(ListRelawan &LR, string idRelawan, bool &berhasil) {
+    /* I.S. LR mungkin kosong, idRelawan terdefinisi
+       F.S. Jika ditemukan, node relawan beserta seluruh relasinya dihapus dan berhasil = true */
     berhasil = false;
     adrParent P = LR.first;
     adrParent prev = nullptr;
@@ -232,6 +264,8 @@ void deleteRelawan(ListRelawan &LR, string idRelawan, bool &berhasil) {
 }
 
 void deleteKegiatan(ListRelawan &LR, ListKegiatan &LK, string kodeKegiatan, adrChild &deletedChild, bool &berhasil) {
+    /* I.S. LR, LK, dan kodeKegiatan terdefinisi
+       F.S. Relasi menuju kegiatan dihapus dari semua parent, node child dilepas dari LK dan dikembalikan via deletedChild */
     berhasil = false;
     deletedChild = nullptr;
 
@@ -275,6 +309,8 @@ void deleteKegiatan(ListRelawan &LR, ListKegiatan &LK, string kodeKegiatan, adrC
 }
 
 int countRelawanKegiatan(ListRelawan LR, adrChild C) {
+    /* I.S. LR dan C terdefinisi
+       F.S. Mengembalikan jumlah relawan yang terdaftar pada kegiatan C */
     int jumlah = 0;
     if (C != nullptr) {
         adrParent P = LR.first;
@@ -289,6 +325,8 @@ int countRelawanKegiatan(ListRelawan LR, adrChild C) {
 }
 
 int hitungTotalJamRelawan(adrParent P) {
+    /* I.S. P terdefinisi
+       F.S. Mengembalikan akumulasi jamKontribusi dari seluruh relasi milik P */
     int totalJam = 0;
     if (P != nullptr) {
         adrRelasi R = P->firstRelasi;
@@ -301,6 +339,8 @@ int hitungTotalJamRelawan(adrParent P) {
 }
 
 void showAllRelawan(ListRelawan LR) {
+    /* I.S. LR mungkin kosong
+       F.S. Seluruh data relawan beserta kegiatan yang diikuti ditampilkan ke layar */
     cout << "\n--- DAFTAR RELAWAN & KEGIATAN YANG DIIKUTI (PARENT -> RELASI -> CHILD) ---\n";
     if (LR.first == nullptr) {
         cout << "Belum ada data relawan.\n";
@@ -336,6 +376,8 @@ void showAllRelawan(ListRelawan LR) {
 }
 
 void showAllKegiatan(ListRelawan LR, ListKegiatan LK) {
+    /* I.S. LR dan LK mungkin kosong
+       F.S. Seluruh data kegiatan beserta daftar relawan terdaftar ditampilkan ke layar */
     cout << "\n--- DAFTAR KEGIATAN SOSIAL & PESERTA TERDAFTAR (LIST CHILD) ---\n";
     if (LK.first == nullptr) {
         cout << "Belum ada data kegiatan sosial.\n";
@@ -379,12 +421,16 @@ void showAllKegiatan(ListRelawan LR, ListKegiatan LK) {
 }
 
 void showAllData(ListRelawan LR, ListKegiatan LK) {
+    /* I.S. LR dan LK mungkin kosong
+       F.S. Seluruh data relawan dan kegiatan pada MLL ditampilkan ke layar */
     showAllRelawan(LR);
     showAllKegiatan(LR, LK);
 }
 
 // fitur khusus
 bool daftarRelawanKeKegiatan(ListRelawan &LR, ListKegiatan LK, string idRelawan, string kodeKegiatan, string peran, int jamKontribusi) {
+    /* I.S. LR, LK, idRelawan, kodeKegiatan, peran, dan jamKontribusi terdefinisi
+       F.S. Jika kuota tersedia dan tidak bentrok jadwal, relasi ditambahkan ke parent dan mengembalikan true */
     bool sukses = false;
     adrParent P = findRelawan(LR, idRelawan);
     adrChild C = findKegiatan(LK, kodeKegiatan);
@@ -420,6 +466,8 @@ bool daftarRelawanKeKegiatan(ListRelawan &LR, ListKegiatan LK, string idRelawan,
 }
 
 void tampilKegiatanKurangDanRekomendasi(ListRelawan LR, ListKegiatan LK, string keahlianDicari) {
+    /* I.S. LR, LK, dan keahlianDicari terdefinisi
+       F.S. Menampilkan kegiatan yang masih kekurangan relawan beserta rekomendasi relawan sesuai keahlian */
     cout << "\n=== LAPORAN KEGIATAN KEKURANGAN RELAWAN & REKOMENDASI ===\n";
     if (keahlianDicari != "") {
         cout << "Filter Keahlian Rekomendasi: " << keahlianDicari << "\n";
@@ -468,6 +516,8 @@ void tampilKegiatanKurangDanRekomendasi(ListRelawan LR, ListKegiatan LK, string 
 }
 
 void tampilRelawanJamTerbanyak(ListRelawan LR) {
+    /* I.S. LR mungkin kosong
+       F.S. Menampilkan relawan dengan total jam kontribusi paling banyak */
     cout << "\n=== RELAWAN DENGAN TOTAL JAM KONTRIBUSI TERBANYAK ===\n";
     if (LR.first == nullptr) {
         cout << "Belum ada data relawan.\n";
@@ -504,6 +554,8 @@ void tampilRelawanJamTerbanyak(ListRelawan LR) {
 
 // fitur tambahan
 void cetakSertifikatRelawan(ListRelawan LR, int batasJam) {
+    /* I.S. LR dan batasJam terdefinisi
+       F.S. Menampilkan sertifikat apresiasi untuk setiap relawan dengan total jam >= batasJam */
     cout << "\n=== SERTIFIKAT APRESIASI RELAWAN (MINIMAL " << batasJam << " JAM) ===\n";
     if (LR.first == nullptr) {
         cout << "Belum ada data relawan.\n";
@@ -534,6 +586,8 @@ void cetakSertifikatRelawan(ListRelawan LR, int batasJam) {
 }
 
 void notifikasiPembatalanKegiatan(ListRelawan LR, adrChild C) {
+    /* I.S. LR dan kegiatan C terdefinisi
+       F.S. Menampilkan pemberitahuan pembatalan kegiatan ke seluruh relawan yang terdaftar pada C */
     if (C != nullptr) {
         cout << "\n=== PEMBERITAHUAN PEMBATALAN KEGIATAN ===\n";
         cout << "Kegiatan [" << C->info.kodeKegiatan << "] " << C->info.namaKegiatan
@@ -559,6 +613,8 @@ void notifikasiPembatalanKegiatan(ListRelawan LR, adrChild C) {
 }
 
 void rekapKegiatanPerLokasi(ListKegiatan LK) {
+    /* I.S. LK mungkin kosong
+       F.S. Menampilkan jumlah kegiatan sosial untuk setiap lokasi unik */
     cout << "\n=== REKAP JUMLAH KEGIATAN SOSIAL PER LOKASI ===\n";
     if (LK.first == nullptr) {
         cout << "Belum ada data kegiatan sosial.\n";
@@ -602,10 +658,14 @@ void rekapKegiatanPerLokasi(ListKegiatan LK) {
 
 // inisialisasi BST
 void createBST(adrBST &root) {
+    /* I.S. Sembarang
+       F.S. Terbentuk pohon BST kosong (root = nullptr) */
     root = nullptr;
 }
 
 adrBST allocateNodeBST(int tanggal, adrChild ptrKegiatan) {
+    /* I.S. tanggal dan ptrKegiatan terdefinisi
+       F.S. Mengembalikan alamat NodeBST baru dengan left = nullptr dan right = nullptr */
     adrBST nodeBaru = new NodeBST;
     nodeBaru->tanggal = tanggal;
     nodeBaru->ptrKegiatan = ptrKegiatan;
@@ -616,6 +676,8 @@ adrBST allocateNodeBST(int tanggal, adrChild ptrKegiatan) {
 
 // operasi BST
 void insertBST(adrBST &root, adrBST nodeBaru) {
+    /* I.S. root mungkin kosong, nodeBaru terdefinisi
+       F.S. nodeBaru disisipkan ke BST secara rekursif (tanggal >= root->tanggal masuk subtree kanan) */
     if (nodeBaru != nullptr) {
         if (root == nullptr) {
             root = nodeBaru;
@@ -628,6 +690,8 @@ void insertBST(adrBST &root, adrBST nodeBaru) {
 }
 
 adrBST searchBST(adrBST root, int tanggal) {
+    /* I.S. root mungkin kosong, tanggal terdefinisi
+       F.S. Mengembalikan alamat NodeBST pertama dengan tanggal cocok, atau nullptr jika tidak ditemukan */
     adrBST hasil = nullptr;
     if (root == nullptr) {
         hasil = nullptr;
@@ -642,6 +706,8 @@ adrBST searchBST(adrBST root, int tanggal) {
 }
 
 void searchSemuaTanggalBST(adrBST root, ListRelawan LR, int tanggal, int &jumlahDitemukan) {
+    /* I.S. root, LR, dan tanggal terdefinisi, jumlahDitemukan terinisialisasi
+       F.S. Menampilkan seluruh kegiatan yang jatuh pada tanggal tersebut termasuk key kembar */
     if (root != nullptr) {
         if (tanggal < root->tanggal) {
             searchSemuaTanggalBST(root->left, LR, tanggal, jumlahDitemukan);
@@ -663,6 +729,8 @@ void searchSemuaTanggalBST(adrBST root, ListRelawan LR, int tanggal, int &jumlah
 }
 
 adrBST findMinBST(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Mengembalikan alamat NodeBST dengan tanggal paling awal (paling kiri) */
     adrBST hasil = nullptr;
     if (root != nullptr) {
         if (root->left == nullptr) {
@@ -675,6 +743,8 @@ adrBST findMinBST(adrBST root) {
 }
 
 adrBST findMaxBST(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Mengembalikan alamat NodeBST dengan tanggal paling akhir (paling kanan) */
     adrBST hasil = nullptr;
     if (root != nullptr) {
         if (root->right == nullptr) {
@@ -687,6 +757,8 @@ adrBST findMaxBST(adrBST root) {
 }
 
 void deleteBST(adrBST &root, int tanggal, adrChild targetChild, bool &berhasil) {
+    /* I.S. root, tanggal, dan targetChild terdefinisi
+       F.S. Node BST yang cocok dengan tanggal dan targetChild dihapus secara rekursif dan berhasil = true */
     if (root == nullptr) {
         berhasil = false;
     } else if (tanggal < root->tanggal) {
@@ -726,6 +798,8 @@ void deleteBST(adrBST &root, int tanggal, adrChild targetChild, bool &berhasil) 
 }
 
 void inOrder(adrBST root, ListRelawan LR) {
+    /* I.S. root mungkin kosong, LR terdefinisi
+       F.S. Menampilkan seluruh kegiatan secara terurut kronologis (Left - Root - Right) */
     if (root != nullptr) {
         inOrder(root->left, LR);
         if (root->ptrKegiatan != nullptr) {
@@ -741,6 +815,8 @@ void inOrder(adrBST root, ListRelawan LR) {
 }
 
 void preOrder(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Menampilkan node BST dengan urutan Pre-Order (Root - Left - Right) */
     if (root != nullptr) {
         if (root->ptrKegiatan != nullptr) {
             cout << "  [" << root->tanggal << " - " << root->ptrKegiatan->info.kodeKegiatan << "]";
@@ -751,6 +827,8 @@ void preOrder(adrBST root) {
 }
 
 void postOrder(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Menampilkan node BST dengan urutan Post-Order (Left - Right - Root) */
     if (root != nullptr) {
         postOrder(root->left);
         postOrder(root->right);
@@ -761,6 +839,8 @@ void postOrder(adrBST root) {
 }
 
 int heightBST(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Mengembalikan tinggi pohon BST (0 jika kosong) */
     int tinggi = 0;
     if (root != nullptr) {
         int tinggiKiri = heightBST(root->left);
@@ -775,6 +855,8 @@ int heightBST(adrBST root) {
 }
 
 int countNodeBST(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Mengembalikan total jumlah node yang ada di dalam BST */
     int jumlah = 0;
     if (root != nullptr) {
         jumlah = 1 + countNodeBST(root->left) + countNodeBST(root->right);
@@ -783,6 +865,8 @@ int countNodeBST(adrBST root) {
 }
 
 void statBST(adrBST root) {
+    /* I.S. root mungkin kosong
+       F.S. Menampilkan total node, tinggi pohon, kegiatan paling awal, dan kegiatan paling akhir */
     cout << "\n--- STATISTIK POHON BST KALENDER KEGIATAN ---\n";
     if (root == nullptr) {
         cout << "Pohon BST masih kosong.\n";
@@ -809,6 +893,8 @@ void statBST(adrBST root) {
 
 // cari rentang tanggal BST
 void tampilKegiatanRentangTanggal(adrBST root, ListRelawan LR, int tglAwal, int tglAkhir, int &jumlahDitemukan) {
+    /* I.S. root, LR, tglAwal, tglAkhir terdefinisi, jumlahDitemukan terinisialisasi
+       F.S. Menampilkan kegiatan dalam rentang [tglAwal..tglAkhir] secara terurut beserta jumlah relawan */
     if (root != nullptr) {
         if (root->tanggal > tglAwal) {
             tampilKegiatanRentangTanggal(root->left, LR, tglAwal, tglAkhir, jumlahDitemukan);
@@ -833,6 +919,8 @@ void tampilKegiatanRentangTanggal(adrBST root, ListRelawan LR, int tglAwal, int 
 }
 
 void deleteAllBST(adrBST &root) {
+    /* I.S. root mungkin kosong
+       F.S. Seluruh node pada BST dihapus secara rekursif dan root = nullptr */
     if (root != nullptr) {
         deleteAllBST(root->left);
         deleteAllBST(root->right);
