@@ -205,16 +205,16 @@ void tampilkanMenuUtama() {
     cout << "==========================================================\n";
     cout << "1. Tambah Data Relawan\n";
     cout << "2. Tambah Data Kegiatan Sosial\n";
-    cout << "3. Daftarkan Relawan ke Kegiatan\n";
-    cout << "4. Cari Kegiatan Berdasarkan Rentang Tanggal (BST)\n";
-    cout << "5. Laporan Kegiatan Kekurangan Relawan & Rekomendasi\n";
-    cout << "6. Laporan Relawan dengan Total Jam Kontribusi Terbanyak\n";
-    cout << "7. Tampilkan Kegiatan Sosial & Peserta Terdaftar (List Child)\n";
-    cout << "8. Tampilkan Kalender Kegiatan & Statistik Pohon (BST)\n";
-    cout << "9. Hapus Partisipasi / Hapus Relawan / Batalkan Kegiatan\n";
-    cout << "10. Fitur Tambahan (Sertifikat Relawan & Rekap per Lokasi)\n";
-    cout << "11. Tampilkan Daftar Relawan Saja (List Parent)\n";
-    cout << "12. Tampilkan Daftar Kegiatan Saja (List Child)\n";
+    cout << "3. Tampilkan Daftar Relawan Saja (List Parent)\n";
+    cout << "4. Tampilkan Daftar Kegiatan Saja (List Child)\n";
+    cout << "5. Daftarkan Relawan ke Kegiatan\n";
+    cout << "6. Cari Kegiatan Berdasarkan Rentang Tanggal (BST)\n";
+    cout << "7. Laporan Kegiatan Kekurangan Relawan & Rekomendasi\n";
+    cout << "8. Laporan Relawan dengan Total Jam Kontribusi Terbanyak\n";
+    cout << "9. Tampilkan Kegiatan Sosial & Peserta Terdaftar (List Child)\n";
+    cout << "10. Tampilkan Kalender Kegiatan & Statistik Pohon (BST)\n";
+    cout << "11. Hapus Partisipasi / Hapus Relawan / Batalkan Kegiatan\n";
+    cout << "12. Fitur Tambahan (Sertifikat Relawan & Rekap per Lokasi)\n";
     cout << "0. Keluar\n";
     cout << "----------------------------------------------------------\n";
     cout << "Masukkan pilihan menu: ";
@@ -280,6 +280,10 @@ int main() {
                          << "' berhasil ditambahkan ke MLL dan BST Kalender.\n";
                 }
             } else if (pilihan == 3) {
+                showListRelawanSaja(LR);
+            } else if (pilihan == 4) {
+                showListKegiatanSaja(LR, LK);
+            } else if (pilihan == 5) {
                 string idRel, kodeKeg, peran;
                 int jam = 0;
                 cout << "\n--- DAFTARKAN RELAWAN KE KEGIATAN ---\n";
@@ -292,7 +296,7 @@ int main() {
                 jam = bacaAngkaPositif("Jam Kontribusi  : ");
 
                 daftarRelawanKeKegiatan(LR, LK, idRel, kodeKeg, peran, jam);
-            } else if (pilihan == 4) {
+            } else if (pilihan == 6) {
                 cout << "\n--- CARI KEGIATAN RENTANG TANGGAL (BST) ---\n";
                 int tglAwal = bacaTanggalValid("Tanggal Awal  (YYYYMMDD): ");
                 int tglAkhir = bacaTanggalValid("Tanggal Akhir (YYYYMMDD): ");
@@ -324,16 +328,16 @@ int main() {
                     cout << garis << "\n";
                     cout << "Total ditemukan: " << jumlahKetemu << " kegiatan.\n";
                 }
-            } else if (pilihan == 5) {
+            } else if (pilihan == 7) {
                 string keahlianFilter;
                 cout << "\nMasukkan keahlian yang dicari (kosongkan/Enter untuk semua keahlian): ";
                 getline(cin, keahlianFilter);
                 tampilKegiatanKurangDanRekomendasi(LR, LK, keahlianFilter);
-            } else if (pilihan == 6) {
-                tampilRelawanJamTerbanyak(LR);
-            } else if (pilihan == 7) {
-                showAllKegiatan(LR, LK);
             } else if (pilihan == 8) {
+                tampilRelawanJamTerbanyak(LR);
+            } else if (pilihan == 9) {
+                showAllKegiatan(LR, LK);
+            } else if (pilihan == 10) {
                 cout << "\n=== KALENDER KEGIATAN SOSIAL (BST TRAVERSAL) ===\n";
                 if (rootBST == nullptr) {
                     cout << "Kalender BST masih kosong.\n";
@@ -360,7 +364,7 @@ int main() {
 
                     statBST(rootBST);
                 }
-            } else if (pilihan == 9) {
+            } else if (pilihan == 11) {
                 cout << "\n--- MENU PENGHAPUSAN & PEMBATALAN ---\n";
                 cout << "1. Hapus Partisipasi (Relasi Relawan - Kegiatan)\n";
                 cout << "2. Hapus Data Relawan (beserta seluruh relasinya)\n";
@@ -420,7 +424,7 @@ int main() {
                         }
                     }
                 }
-            } else if (pilihan == 10) {
+            } else if (pilihan == 12) {
                 cout << "\n--- FITUR TAMBAHAN (SARAN) ---\n";
                 cout << "1. Cetak Sertifikat Relawan (berdasarkan batas jam minimal)\n";
                 cout << "2. Rekap Jumlah Kegiatan per Lokasi\n";
@@ -456,10 +460,6 @@ int main() {
                     }
                     cout << garis << "\n";
                 }
-            } else if (pilihan == 11) {
-                showListRelawanSaja(LR);
-            } else if (pilihan == 12) {
-                showListKegiatanSaja(LR, LK);
             } else if (pilihan == 0) {
                 selesai = true;
                 cout << "\nTerima kasih telah menggunakan Sistem Manajemen Kegiatan Relawan Sosial.\n";
