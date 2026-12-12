@@ -77,6 +77,8 @@ void deleteKegiatan(ListRelawan &LR, ListKegiatan &LK, string kodeKegiatan, adrC
 
 int countRelawanKegiatan(ListRelawan LR, adrChild C);
 int hitungTotalJamRelawan(adrParent P);
+void showListRelawanSaja(ListRelawan LR);
+void showListKegiatanSaja(ListRelawan LR, ListKegiatan LK);
 void showAllRelawan(ListRelawan LR);
 void showAllKegiatan(ListRelawan LR, ListKegiatan LK);
 void showAllData(ListRelawan LR, ListKegiatan LK);
@@ -92,6 +94,7 @@ void notifikasiPembatalanKegiatan(ListRelawan LR, adrChild C);
 void rekapKegiatanPerLokasi(ListKegiatan LK);
 
 string formatTanggal(int tanggal);
+string padTeks(string teks, int lebar);
 
 // struct BST
 typedef struct NodeBST *adrBST;

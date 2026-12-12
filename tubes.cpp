@@ -37,6 +37,27 @@ string formatTanggal(int tanggal) {
     return strHari + "-" + strBulan + "-" + strTahun;
 }
 
+string padTeks(string teks, int lebar) {
+    /* I.S. teks dan lebar kolom terdefinisi
+       F.S. Mengembalikan string teks sepanjang tepat lebar karakter (dipotong atau ditambah spasi) */
+    string hasil = teks;
+    int panjang = (int)hasil.length();
+    if (panjang > lebar) {
+        if (lebar > 3) {
+            hasil = hasil.substr(0, lebar - 3) + "...";
+        } else {
+            hasil = hasil.substr(0, lebar);
+        }
+    } else {
+        int i = panjang;
+        while (i < lebar) {
+            hasil = hasil + " ";
+            i = i + 1;
+        }
+    }
+    return hasil;
+}
+
 // inisialisasi MLL
 void createListRelawan(ListRelawan &LR) {
     /* I.S. Sembarang
@@ -338,70 +359,193 @@ int hitungTotalJamRelawan(adrParent P) {
     return totalJam;
 }
 
-void showAllRelawan(ListRelawan LR) {
+void showListRelawanSaja(ListRelawan LR) {
     /* I.S. LR mungkin kosong
-       F.S. Seluruh data relawan beserta kegiatan yang diikuti ditampilkan ke layar */
-    cout << "\n--- DAFTAR RELAWAN & KEGIATAN YANG DIIKUTI (PARENT -> RELASI -> CHILD) ---\n";
+       F.S. Menampilkan daftar seluruh relawan saja dalam bentuk tabel */
+    cout << "\n=== DAFTAR RELAWAN (LIST PARENT) ===\n";
     if (LR.first == nullptr) {
         cout << "Belum ada data relawan.\n";
     } else {
+        string garis = "+----+----------+----------------------+--------------+--------------+-----------+";
+        cout << garis << "\n";
+        cout << "| " << padTeks("No", 2)
+             << " | " << padTeks("ID", 8)
+             << " | " << padTeks("Nama Relawan", 20)
+             << " | " << padTeks("Domisili", 12)
+             << " | " << padTeks("Keahlian", 12)
+             << " | " << padTeks("Total Jam", 9) << " |\n";
+        cout << garis << "\n";
+
         adrParent P = LR.first;
         int nomor = 1;
         while (P != nullptr) {
             int totalJam = hitungTotalJamRelawan(P);
-            cout << nomor << ". [" << P->info.idRelawan << "] " << P->info.nama
-                 << " | Domisili: " << P->info.domisili
-                 << " | Keahlian: " << P->info.keahlian
-                 << " | Total Jam: " << totalJam << " jam\n";
+            cout << "| " << padTeks(to_string(nomor), 2)
+                 << " | " << padTeks(P->info.idRelawan, 8)
+                 << " | " << padTeks(P->info.nama, 20)
+                 << " | " << padTeks(P->info.domisili, 12)
+                 << " | " << padTeks(P->info.keahlian, 12)
+                 << " | " << padTeks(to_string(totalJam) + " jam", 9) << " |\n";
+            P = P->next;
+            nomor = nomor + 1;
+        }
+        cout << garis << "\n";
+    }
+}
 
+void showListKegiatanSaja(ListRelawan LR, ListKegiatan LK) {
+    /* I.S. LR dan LK mungkin kosong
+       F.S. Menampilkan daftar seluruh kegiatan sosial saja dalam bentuk tabel */
+    cout << "\n=== DAFTAR KEGIATAN SOSIAL (LIST CHILD) ===\n";
+    if (LK.first == nullptr) {
+        cout << "Belum ada data kegiatan sosial.\n";
+    } else {
+        string garis = "+----+----------+--------------------------+--------------+------------+-------+";
+        cout << garis << "\n";
+        cout << "| " << padTeks("No", 2)
+             << " | " << padTeks("Kode", 8)
+             << " | " << padTeks("Nama Kegiatan", 24)
+             << " | " << padTeks("Lokasi", 12)
+             << " | " << padTeks("Tanggal", 10)
+             << " | " << padTeks("Kuota", 5) << " |\n";
+        cout << garis << "\n";
+
+        adrChild C = LK.first;
+        int nomor = 1;
+        while (C != nullptr) {
+            int terdaftar = countRelawanKegiatan(LR, C);
+            string strKuota = to_string(terdaftar) + "/" + to_string(C->info.kebutuhanRelawan);
+            cout << "| " << padTeks(to_string(nomor), 2)
+                 << " | " << padTeks(C->info.kodeKegiatan, 8)
+                 << " | " << padTeks(C->info.namaKegiatan, 24)
+                 << " | " << padTeks(C->info.lokasi, 12)
+                 << " | " << padTeks(formatTanggal(C->info.tanggal), 10)
+                 << " | " << padTeks(strKuota, 5) << " |\n";
+            C = C->next;
+            nomor = nomor + 1;
+        }
+        cout << garis << "\n";
+    }
+}
+
+void showAllRelawan(ListRelawan LR) {
+    /* I.S. LR mungkin kosong
+       F.S. Seluruh data relawan beserta kegiatan yang diikuti ditampilkan dalam bentuk tabel */
+    cout << "\n=== DAFTAR RELAWAN & KEGIATAN YANG DIIKUTI (PARENT -> RELASI -> CHILD) ===\n";
+    if (LR.first == nullptr) {
+        cout << "Belum ada data relawan.\n";
+    } else {
+        string garis = "+----------+------------------+------------+--------------------------+------------+------------------+-------+";
+        cout << garis << "\n";
+        cout << "| " << padTeks("ID", 8)
+             << " | " << padTeks("Nama Relawan", 16)
+             << " | " << padTeks("Keahlian", 10)
+             << " | " << padTeks("Kegiatan Diikuti", 24)
+             << " | " << padTeks("Tanggal", 10)
+             << " | " << padTeks("Peran", 16)
+             << " | " << padTeks("Jam", 5) << " |\n";
+        cout << garis << "\n";
+
+        adrParent P = LR.first;
+        while (P != nullptr) {
             adrRelasi R = P->firstRelasi;
             if (R == nullptr) {
-                cout << "     -> Belum mengikuti kegiatan apapun.\n";
+                cout << "| " << padTeks(P->info.idRelawan, 8)
+                     << " | " << padTeks(P->info.nama, 16)
+                     << " | " << padTeks(P->info.keahlian, 10)
+                     << " | " << padTeks("(Belum ikut kegiatan)", 24)
+                     << " | " << padTeks("-", 10)
+                     << " | " << padTeks("-", 16)
+                     << " | " << padTeks("0", 5) << " |\n";
             } else {
+                bool barisPertama = true;
                 while (R != nullptr) {
-                    if (R->ptrKegiatan != nullptr) {
-                        cout << "     -> [" << R->ptrKegiatan->info.kodeKegiatan << "] "
-                             << R->ptrKegiatan->info.namaKegiatan
-                             << " (" << formatTanggal(R->ptrKegiatan->info.tanggal) << ")"
-                             << " | Peran: " << R->peran
-                             << " | Kontribusi: " << R->jamKontribusi << " jam\n";
+                    string colId = "";
+                    string colNama = "";
+                    string colAhli = "";
+                    if (barisPertama) {
+                        colId = P->info.idRelawan;
+                        colNama = P->info.nama;
+                        colAhli = P->info.keahlian;
+                        barisPertama = false;
                     }
+                    string namaKeg = "-";
+                    string tglKeg = "-";
+                    if (R->ptrKegiatan != nullptr) {
+                        namaKeg = "[" + R->ptrKegiatan->info.kodeKegiatan + "] " + R->ptrKegiatan->info.namaKegiatan;
+                        tglKeg = formatTanggal(R->ptrKegiatan->info.tanggal);
+                    }
+                    cout << "| " << padTeks(colId, 8)
+                         << " | " << padTeks(colNama, 16)
+                         << " | " << padTeks(colAhli, 10)
+                         << " | " << padTeks(namaKeg, 24)
+                         << " | " << padTeks(tglKeg, 10)
+                         << " | " << padTeks(R->peran, 16)
+                         << " | " << padTeks(to_string(R->jamKontribusi), 5) << " |\n";
                     R = R->next;
                 }
             }
+            cout << garis << "\n";
             P = P->next;
-            nomor = nomor + 1;
         }
     }
 }
 
 void showAllKegiatan(ListRelawan LR, ListKegiatan LK) {
     /* I.S. LR dan LK mungkin kosong
-       F.S. Seluruh data kegiatan beserta daftar relawan terdaftar ditampilkan ke layar */
-    cout << "\n--- DAFTAR KEGIATAN SOSIAL & PESERTA TERDAFTAR (LIST CHILD) ---\n";
+       F.S. Seluruh data kegiatan beserta daftar relawan terdaftar ditampilkan dalam bentuk tabel */
+    cout << "\n=== DAFTAR KEGIATAN SOSIAL & PESERTA TERDAFTAR (LIST CHILD) ===\n";
     if (LK.first == nullptr) {
         cout << "Belum ada data kegiatan sosial.\n";
     } else {
+        string garis = "+--------+------------------------+-----------+------------+-------+--------+------------------+------------------+-------+";
+        cout << garis << "\n";
+        cout << "| " << padTeks("Kode", 6)
+             << " | " << padTeks("Nama Kegiatan", 22)
+             << " | " << padTeks("Lokasi", 9)
+             << " | " << padTeks("Tanggal", 10)
+             << " | " << padTeks("Kuota", 5)
+             << " | " << padTeks("ID Rel", 6)
+             << " | " << padTeks("Nama Peserta", 16)
+             << " | " << padTeks("Peran", 16)
+             << " | " << padTeks("Jam", 5) << " |\n";
+        cout << garis << "\n";
+
         adrChild C = LK.first;
-        int nomor = 1;
         while (C != nullptr) {
             int terdaftar = countRelawanKegiatan(LR, C);
-            cout << nomor << ". [" << C->info.kodeKegiatan << "] " << C->info.namaKegiatan
-                 << " | Lokasi: " << C->info.lokasi
-                 << " | Tanggal: " << formatTanggal(C->info.tanggal)
-                 << " (" << C->info.tanggal << ")"
-                 << " | Kuota: " << terdaftar << "/" << C->info.kebutuhanRelawan << "\n";
+            string strKuota = to_string(terdaftar) + "/" + to_string(C->info.kebutuhanRelawan);
 
             adrParent P = LR.first;
             bool adaPeserta = false;
+            bool barisPertama = true;
             while (P != nullptr) {
                 adrRelasi R = P->firstRelasi;
                 bool ketemuDiParent = false;
                 while (R != nullptr && !ketemuDiParent) {
                     if (R->ptrKegiatan == C) {
-                        cout << "     * [" << P->info.idRelawan << "] " << P->info.nama
-                             << " (" << P->info.keahlian << ") - Peran: " << R->peran
-                             << ", " << R->jamKontribusi << " jam\n";
+                        string colKode = "";
+                        string colNamaKeg = "";
+                        string colLok = "";
+                        string colTgl = "";
+                        string colKuota = "";
+                        if (barisPertama) {
+                            colKode = C->info.kodeKegiatan;
+                            colNamaKeg = C->info.namaKegiatan;
+                            colLok = C->info.lokasi;
+                            colTgl = formatTanggal(C->info.tanggal);
+                            colKuota = strKuota;
+                            barisPertama = false;
+                        }
+                        cout << "| " << padTeks(colKode, 6)
+                             << " | " << padTeks(colNamaKeg, 22)
+                             << " | " << padTeks(colLok, 9)
+                             << " | " << padTeks(colTgl, 10)
+                             << " | " << padTeks(colKuota, 5)
+                             << " | " << padTeks(P->info.idRelawan, 6)
+                             << " | " << padTeks(P->info.nama, 16)
+                             << " | " << padTeks(R->peran, 16)
+                             << " | " << padTeks(to_string(R->jamKontribusi), 5) << " |\n";
                         adaPeserta = true;
                         ketemuDiParent = true;
                     } else {
@@ -411,11 +555,18 @@ void showAllKegiatan(ListRelawan LR, ListKegiatan LK) {
                 P = P->next;
             }
             if (!adaPeserta) {
-                cout << "     * Belum ada relawan terdaftar.\n";
+                cout << "| " << padTeks(C->info.kodeKegiatan, 6)
+                     << " | " << padTeks(C->info.namaKegiatan, 22)
+                     << " | " << padTeks(C->info.lokasi, 9)
+                     << " | " << padTeks(formatTanggal(C->info.tanggal), 10)
+                     << " | " << padTeks(strKuota, 5)
+                     << " | " << padTeks("-", 6)
+                     << " | " << padTeks("(Belum ada)", 16)
+                     << " | " << padTeks("-", 16)
+                     << " | " << padTeks("-", 5) << " |\n";
             }
-
+            cout << garis << "\n";
             C = C->next;
-            nomor = nomor + 1;
         }
     }
 }
@@ -467,7 +618,7 @@ bool daftarRelawanKeKegiatan(ListRelawan &LR, ListKegiatan LK, string idRelawan,
 
 void tampilKegiatanKurangDanRekomendasi(ListRelawan LR, ListKegiatan LK, string keahlianDicari) {
     /* I.S. LR, LK, dan keahlianDicari terdefinisi
-       F.S. Menampilkan kegiatan yang masih kekurangan relawan beserta rekomendasi relawan sesuai keahlian */
+       F.S. Menampilkan kegiatan yang masih kekurangan relawan beserta rekomendasi relawan sesuai keahlian dalam tabel */
     cout << "\n=== LAPORAN KEGIATAN KEKURANGAN RELAWAN & REKOMENDASI ===\n";
     if (keahlianDicari != "") {
         cout << "Filter Keahlian Rekomendasi: " << keahlianDicari << "\n";
@@ -478,6 +629,7 @@ void tampilKegiatanKurangDanRekomendasi(ListRelawan LR, ListKegiatan LK, string 
     string targetKeahlian = toLowerStr(keahlianDicari);
     adrChild C = LK.first;
     bool adaKekurangan = false;
+    string garisRek = "+----------+----------------------+--------------+--------------+";
 
     while (C != nullptr) {
         int terdaftar = countRelawanKegiatan(LR, C);
@@ -487,25 +639,35 @@ void tampilKegiatanKurangDanRekomendasi(ListRelawan LR, ListKegiatan LK, string 
             cout << "\n[" << C->info.kodeKegiatan << "] " << C->info.namaKegiatan
                  << " | Lokasi: " << C->info.lokasi
                  << " | Tanggal: " << formatTanggal(C->info.tanggal)
-                 << " | Terisi: " << terdaftar << "/" << C->info.kebutuhanRelawan
-                 << " (Kurang " << sisaKuota << " relawan)\n";
-            cout << "   Rekomendasi Relawan yang Belum Terdaftar & Tersedia di Tanggal Tersebut:\n";
+                 << " | Kuota: " << terdaftar << "/" << C->info.kebutuhanRelawan
+                 << " (Kurang " << sisaKuota << ")\n";
+            cout << garisRek << "\n";
+            cout << "| " << padTeks("ID", 8)
+                 << " | " << padTeks("Rekomendasi Relawan", 20)
+                 << " | " << padTeks("Domisili", 12)
+                 << " | " << padTeks("Keahlian", 12) << " |\n";
+            cout << garisRek << "\n";
 
             adrParent P = LR.first;
             bool adaRekomendasi = false;
             while (P != nullptr) {
                 bool sesuaiKeahlian = (targetKeahlian == "") || (toLowerStr(P->info.keahlian) == targetKeahlian);
                 if (sesuaiKeahlian && !isBerelasi(P, C) && !hasJadwalBentrok(P, C->info.tanggal)) {
-                    cout << "     - [" << P->info.idRelawan << "] " << P->info.nama
-                         << " | Domisili: " << P->info.domisili
-                         << " | Keahlian: " << P->info.keahlian << "\n";
+                    cout << "| " << padTeks(P->info.idRelawan, 8)
+                         << " | " << padTeks(P->info.nama, 20)
+                         << " | " << padTeks(P->info.domisili, 12)
+                         << " | " << padTeks(P->info.keahlian, 12) << " |\n";
                     adaRekomendasi = true;
                 }
                 P = P->next;
             }
             if (!adaRekomendasi) {
-                cout << "     - Tidak ada relawan yang memenuhi kriteria & bebas jadwal.\n";
+                cout << "| " << padTeks("-", 8)
+                     << " | " << padTeks("Tidak ada kandidat", 20)
+                     << " | " << padTeks("-", 12)
+                     << " | " << padTeks("-", 12) << " |\n";
             }
+            cout << garisRek << "\n";
         }
         C = C->next;
     }
@@ -517,7 +679,7 @@ void tampilKegiatanKurangDanRekomendasi(ListRelawan LR, ListKegiatan LK, string 
 
 void tampilRelawanJamTerbanyak(ListRelawan LR) {
     /* I.S. LR mungkin kosong
-       F.S. Menampilkan relawan dengan total jam kontribusi paling banyak */
+       F.S. Menampilkan relawan dengan total jam kontribusi paling banyak dalam tabel */
     cout << "\n=== RELAWAN DENGAN TOTAL JAM KONTRIBUSI TERBANYAK ===\n";
     if (LR.first == nullptr) {
         cout << "Belum ada data relawan.\n";
@@ -536,18 +698,28 @@ void tampilRelawanJamTerbanyak(ListRelawan LR) {
         if (maxJam <= 0) {
             cout << "Belum ada relawan yang memiliki catatan jam kontribusi.\n";
         } else {
-            cout << "Total Jam Kontribusi Tertinggi: " << maxJam << " jam\n";
+            string garis = "+----------+----------------------+--------------+--------------+-----------+";
+            cout << garis << "\n";
+            cout << "| " << padTeks("ID", 8)
+                 << " | " << padTeks("Nama Relawan", 20)
+                 << " | " << padTeks("Domisili", 12)
+                 << " | " << padTeks("Keahlian", 12)
+                 << " | " << padTeks("Total Jam", 9) << " |\n";
+            cout << garis << "\n";
+
             P = LR.first;
             while (P != nullptr) {
                 int total = hitungTotalJamRelawan(P);
                 if (total == maxJam) {
-                    cout << "  * [" << P->info.idRelawan << "] " << P->info.nama
-                         << " | Domisili: " << P->info.domisili
-                         << " | Keahlian: " << P->info.keahlian
-                         << " | Total: " << total << " jam\n";
+                    cout << "| " << padTeks(P->info.idRelawan, 8)
+                         << " | " << padTeks(P->info.nama, 20)
+                         << " | " << padTeks(P->info.domisili, 12)
+                         << " | " << padTeks(P->info.keahlian, 12)
+                         << " | " << padTeks(to_string(total) + " jam", 9) << " |\n";
                 }
                 P = P->next;
             }
+            cout << garis << "\n";
         }
     }
 }
@@ -614,11 +786,18 @@ void notifikasiPembatalanKegiatan(ListRelawan LR, adrChild C) {
 
 void rekapKegiatanPerLokasi(ListKegiatan LK) {
     /* I.S. LK mungkin kosong
-       F.S. Menampilkan jumlah kegiatan sosial untuk setiap lokasi unik */
+       F.S. Menampilkan jumlah kegiatan sosial untuk setiap lokasi unik dalam tabel */
     cout << "\n=== REKAP JUMLAH KEGIATAN SOSIAL PER LOKASI ===\n";
     if (LK.first == nullptr) {
         cout << "Belum ada data kegiatan sosial.\n";
     } else {
+        string garis = "+----+--------------------+-----------------+";
+        cout << garis << "\n";
+        cout << "| " << padTeks("No", 2)
+             << " | " << padTeks("Lokasi", 18)
+             << " | " << padTeks("Jumlah Kegiatan", 15) << " |\n";
+        cout << garis << "\n";
+
         adrChild C = LK.first;
         int nomor = 1;
 
@@ -644,13 +823,15 @@ void rekapKegiatanPerLokasi(ListKegiatan LK) {
                     }
                     hitung = hitung->next;
                 }
-                cout << nomor << ". Lokasi: " << C->info.lokasi
-                     << " -> " << jumlah << " kegiatan\n";
+                cout << "| " << padTeks(to_string(nomor), 2)
+                     << " | " << padTeks(C->info.lokasi, 18)
+                     << " | " << padTeks(to_string(jumlah) + " kegiatan", 15) << " |\n";
                 nomor = nomor + 1;
             }
 
             C = C->next;
         }
+        cout << garis << "\n";
     }
 }
 
@@ -707,7 +888,7 @@ adrBST searchBST(adrBST root, int tanggal) {
 
 void searchSemuaTanggalBST(adrBST root, ListRelawan LR, int tanggal, int &jumlahDitemukan) {
     /* I.S. root, LR, dan tanggal terdefinisi, jumlahDitemukan terinisialisasi
-       F.S. Menampilkan seluruh kegiatan yang jatuh pada tanggal tersebut termasuk key kembar */
+       F.S. Menampilkan seluruh kegiatan yang jatuh pada tanggal tersebut termasuk key kembar dalam tabel */
     if (root != nullptr) {
         if (tanggal < root->tanggal) {
             searchSemuaTanggalBST(root->left, LR, tanggal, jumlahDitemukan);
@@ -716,12 +897,14 @@ void searchSemuaTanggalBST(adrBST root, ListRelawan LR, int tanggal, int &jumlah
         } else {
             if (root->ptrKegiatan != nullptr) {
                 int terdaftar = countRelawanKegiatan(LR, root->ptrKegiatan);
+                string strKuota = to_string(terdaftar) + "/" + to_string(root->ptrKegiatan->info.kebutuhanRelawan);
                 jumlahDitemukan = jumlahDitemukan + 1;
-                cout << "  " << jumlahDitemukan << ". [" << root->ptrKegiatan->info.kodeKegiatan << "] "
-                     << root->ptrKegiatan->info.namaKegiatan
-                     << " | Lokasi: " << root->ptrKegiatan->info.lokasi
-                     << " | Tanggal: " << formatTanggal(root->tanggal)
-                     << " | Relawan Terdaftar: " << terdaftar << "/" << root->ptrKegiatan->info.kebutuhanRelawan << "\n";
+                cout << "| " << padTeks(to_string(jumlahDitemukan), 2)
+                     << " | " << padTeks(formatTanggal(root->tanggal), 10)
+                     << " | " << padTeks(root->ptrKegiatan->info.kodeKegiatan, 8)
+                     << " | " << padTeks(root->ptrKegiatan->info.namaKegiatan, 24)
+                     << " | " << padTeks(root->ptrKegiatan->info.lokasi, 12)
+                     << " | " << padTeks(strKuota, 5) << " |\n";
             }
             searchSemuaTanggalBST(root->right, LR, tanggal, jumlahDitemukan);
         }
@@ -799,16 +982,17 @@ void deleteBST(adrBST &root, int tanggal, adrChild targetChild, bool &berhasil) 
 
 void inOrder(adrBST root, ListRelawan LR) {
     /* I.S. root mungkin kosong, LR terdefinisi
-       F.S. Menampilkan seluruh kegiatan secara terurut kronologis (Left - Root - Right) */
+       F.S. Menampilkan seluruh kegiatan secara terurut kronologis (Left - Root - Right) dalam baris tabel */
     if (root != nullptr) {
         inOrder(root->left, LR);
         if (root->ptrKegiatan != nullptr) {
             int terdaftar = countRelawanKegiatan(LR, root->ptrKegiatan);
-            cout << "  - " << formatTanggal(root->tanggal) << " (" << root->tanggal << ") | "
-                 << "[" << root->ptrKegiatan->info.kodeKegiatan << "] "
-                 << root->ptrKegiatan->info.namaKegiatan
-                 << " | Lokasi: " << root->ptrKegiatan->info.lokasi
-                 << " | Terdaftar: " << terdaftar << "/" << root->ptrKegiatan->info.kebutuhanRelawan << "\n";
+            string strKuota = to_string(terdaftar) + "/" + to_string(root->ptrKegiatan->info.kebutuhanRelawan);
+            cout << "| " << padTeks(formatTanggal(root->tanggal), 10)
+                 << " | " << padTeks(root->ptrKegiatan->info.kodeKegiatan, 8)
+                 << " | " << padTeks(root->ptrKegiatan->info.namaKegiatan, 24)
+                 << " | " << padTeks(root->ptrKegiatan->info.lokasi, 12)
+                 << " | " << padTeks(strKuota, 5) << " |\n";
         }
         inOrder(root->right, LR);
     }
@@ -894,7 +1078,7 @@ void statBST(adrBST root) {
 // cari rentang tanggal BST
 void tampilKegiatanRentangTanggal(adrBST root, ListRelawan LR, int tglAwal, int tglAkhir, int &jumlahDitemukan) {
     /* I.S. root, LR, tglAwal, tglAkhir terdefinisi, jumlahDitemukan terinisialisasi
-       F.S. Menampilkan kegiatan dalam rentang [tglAwal..tglAkhir] secara terurut beserta jumlah relawan */
+       F.S. Menampilkan kegiatan dalam rentang [tglAwal..tglAkhir] secara terurut beserta jumlah relawan dalam baris tabel */
     if (root != nullptr) {
         if (root->tanggal > tglAwal) {
             tampilKegiatanRentangTanggal(root->left, LR, tglAwal, tglAkhir, jumlahDitemukan);
@@ -903,12 +1087,14 @@ void tampilKegiatanRentangTanggal(adrBST root, ListRelawan LR, int tglAwal, int 
         if (root->tanggal >= tglAwal && root->tanggal <= tglAkhir) {
             if (root->ptrKegiatan != nullptr) {
                 int terdaftar = countRelawanKegiatan(LR, root->ptrKegiatan);
+                string strKuota = to_string(terdaftar) + "/" + to_string(root->ptrKegiatan->info.kebutuhanRelawan);
                 jumlahDitemukan = jumlahDitemukan + 1;
-                cout << "  " << jumlahDitemukan << ". " << formatTanggal(root->tanggal)
-                     << " (" << root->tanggal << ") | [" << root->ptrKegiatan->info.kodeKegiatan << "] "
-                     << root->ptrKegiatan->info.namaKegiatan
-                     << " | Lokasi: " << root->ptrKegiatan->info.lokasi
-                     << " | Relawan Terdaftar: " << terdaftar << "/" << root->ptrKegiatan->info.kebutuhanRelawan << "\n";
+                cout << "| " << padTeks(to_string(jumlahDitemukan), 2)
+                     << " | " << padTeks(formatTanggal(root->tanggal), 10)
+                     << " | " << padTeks(root->ptrKegiatan->info.kodeKegiatan, 8)
+                     << " | " << padTeks(root->ptrKegiatan->info.namaKegiatan, 24)
+                     << " | " << padTeks(root->ptrKegiatan->info.lokasi, 12)
+                     << " | " << padTeks(strKuota, 5) << " |\n";
             }
         }
 

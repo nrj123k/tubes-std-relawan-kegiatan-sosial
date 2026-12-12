@@ -25,6 +25,82 @@ bool validasiFormatTanggal(int tanggal) {
     return valid;
 }
 
+bool parseAngkaNonNegatif(string teks, int &hasil) {
+    /* I.S. teks terdefinisi
+       F.S. Jika teks hanya berisi digit 0-9, hasil berisi nilai integernya dan mengembalikan true */
+    bool valid = false;
+    hasil = 0;
+    int panjang = (int)teks.length();
+    if (panjang > 0 && panjang <= 9) {
+        int i = 0;
+        bool semuaDigit = true;
+        while (i < panjang && semuaDigit) {
+            if (teks[i] >= '0' && teks[i] <= '9') {
+                hasil = hasil * 10 + (teks[i] - '0');
+                i = i + 1;
+            } else {
+                semuaDigit = false;
+            }
+        }
+        valid = semuaDigit;
+    }
+    return valid;
+}
+
+int bacaAngkaPositif(string prompt) {
+    /* I.S. prompt terdefinisi
+       F.S. Mengembalikan bilangan bulat > 0; mengulang input pada field yang sama jika tidak valid */
+    int nilai = 0;
+    bool valid = false;
+    while (!valid) {
+        string baris;
+        cout << prompt;
+        getline(cin, baris);
+        if (!parseAngkaNonNegatif(baris, nilai) || nilai <= 0) {
+            cout << "[PERINGATAN] Input harus berupa angka bulat positif (> 0). Silakan coba lagi.\n";
+        } else {
+            valid = true;
+        }
+    }
+    return nilai;
+}
+
+int bacaTanggalValid(string prompt) {
+    /* I.S. prompt terdefinisi
+       F.S. Mengembalikan tanggal valid berformat YYYYMMDD; mengulang input jika tidak valid */
+    int tgl = 0;
+    bool valid = false;
+    while (!valid) {
+        string baris;
+        cout << prompt;
+        getline(cin, baris);
+        if (baris.length() == 8 && parseAngkaNonNegatif(baris, tgl) && validasiFormatTanggal(tgl)) {
+            valid = true;
+        } else {
+            cout << "[PERINGATAN] Format tanggal tidak valid! Gunakan 8 digit YYYYMMDD (contoh: 20261115).\n";
+        }
+    }
+    return tgl;
+}
+
+int bacaPilihanAngka(string prompt, int minOpt, int maxOpt) {
+    /* I.S. prompt, minOpt, dan maxOpt terdefinisi
+       F.S. Mengembalikan angka pilihan dalam rentang [minOpt..maxOpt]; mengulang jika tidak valid */
+    int pilih = -1;
+    bool valid = false;
+    while (!valid) {
+        string baris;
+        cout << prompt;
+        getline(cin, baris);
+        if (parseAngkaNonNegatif(baris, pilih) && pilih >= minOpt && pilih <= maxOpt) {
+            valid = true;
+        } else {
+            cout << "[PERINGATAN] Pilihan harus berupa angka " << minOpt << "-" << maxOpt << ". Silakan coba lagi.\n";
+        }
+    }
+    return pilih;
+}
+
 // tambah kegiatan ke MLL & BST
 bool tambahKegiatanTerintegrasi(ListKegiatan &LK, adrBST &rootBST, Kegiatan dataBaru) {
     /* I.S. LK, rootBST, dan dataBaru terdefinisi
@@ -133,10 +209,12 @@ void tampilkanMenuUtama() {
     cout << "4. Cari Kegiatan Berdasarkan Rentang Tanggal (BST)\n";
     cout << "5. Laporan Kegiatan Kekurangan Relawan & Rekomendasi\n";
     cout << "6. Laporan Relawan dengan Total Jam Kontribusi Terbanyak\n";
-    cout << "7. Tampilkan Semua Relawan & Kegiatan (MLL)\n";
+    cout << "7. Tampilkan Kegiatan Sosial & Peserta Terdaftar (List Child)\n";
     cout << "8. Tampilkan Kalender Kegiatan & Statistik Pohon (BST)\n";
     cout << "9. Hapus Partisipasi / Hapus Relawan / Batalkan Kegiatan\n";
     cout << "10. Fitur Tambahan (Sertifikat Relawan & Rekap per Lokasi)\n";
+    cout << "11. Tampilkan Daftar Relawan Saja (List Parent)\n";
+    cout << "12. Tampilkan Daftar Kegiatan Saja (List Child)\n";
     cout << "0. Keluar\n";
     cout << "----------------------------------------------------------\n";
     cout << "Masukkan pilihan menu: ";
@@ -160,13 +238,12 @@ int main() {
 
     while (!selesai) {
         tampilkanMenuUtama();
-        if (!(cin >> pilihan)) {
-            bersihkanBufferInput();
-            cout << "[PERINGATAN] Input harus berupa angka menu (0-10).\n";
+        string inputMenu;
+        getline(cin, inputMenu);
+        if (!parseAngkaNonNegatif(inputMenu, pilihan)) {
+            cout << "[PERINGATAN] Input harus berupa angka menu (0-12).\n";
             pilihan = -1;
         } else {
-            bersihkanBufferInput();
-
             if (pilihan == 1) {
                 Relawan dataBaru;
                 cout << "\n--- TAMBAH DATA RELAWAN (INSERT FIRST) ---\n";
@@ -195,11 +272,8 @@ int main() {
                 getline(cin, dataBaru.namaKegiatan);
                 cout << "Lokasi                        : ";
                 getline(cin, dataBaru.lokasi);
-                cout << "Tanggal (Format YYYYMMDD)     : ";
-                cin >> dataBaru.tanggal;
-                cout << "Kebutuhan Jumlah Relawan      : ";
-                cin >> dataBaru.kebutuhanRelawan;
-                bersihkanBufferInput();
+                dataBaru.tanggal = bacaTanggalValid("Tanggal (Format YYYYMMDD)     : ");
+                dataBaru.kebutuhanRelawan = bacaAngkaPositif("Kebutuhan Jumlah Relawan      : ");
 
                 if (tambahKegiatanTerintegrasi(LK, rootBST, dataBaru)) {
                     cout << "[BERHASIL] Kegiatan '" << dataBaru.namaKegiatan
@@ -215,35 +289,40 @@ int main() {
                 getline(cin, kodeKeg);
                 cout << "Peran Relawan   : ";
                 getline(cin, peran);
-                cout << "Jam Kontribusi  : ";
-                cin >> jam;
-                bersihkanBufferInput();
+                jam = bacaAngkaPositif("Jam Kontribusi  : ");
 
                 daftarRelawanKeKegiatan(LR, LK, idRel, kodeKeg, peran, jam);
             } else if (pilihan == 4) {
-                int tglAwal = 0;
-                int tglAkhir = 0;
                 cout << "\n--- CARI KEGIATAN RENTANG TANGGAL (BST) ---\n";
-                cout << "Tanggal Awal  (YYYYMMDD): ";
-                cin >> tglAwal;
-                cout << "Tanggal Akhir (YYYYMMDD): ";
-                cin >> tglAkhir;
-                bersihkanBufferInput();
+                int tglAwal = bacaTanggalValid("Tanggal Awal  (YYYYMMDD): ");
+                int tglAkhir = bacaTanggalValid("Tanggal Akhir (YYYYMMDD): ");
 
-                if (!validasiFormatTanggal(tglAwal) || !validasiFormatTanggal(tglAkhir)) {
-                    cout << "[GAGAL] Format tanggal tidak valid. Gunakan YYYYMMDD.\n";
-                } else if (tglAwal > tglAkhir) {
+                if (tglAwal > tglAkhir) {
                     cout << "[GAGAL] Tanggal awal tidak boleh lebih besar dari tanggal akhir.\n";
                 } else {
                     int jumlahKetemu = 0;
+                    string garis = "+----+------------+----------+--------------------------+--------------+-------+";
                     cout << "\nKegiatan pada rentang " << formatTanggal(tglAwal)
                          << " s.d. " << formatTanggal(tglAkhir) << ":\n";
+                    cout << garis << "\n";
+                    cout << "| " << padTeks("No", 2)
+                         << " | " << padTeks("Tanggal", 10)
+                         << " | " << padTeks("Kode", 8)
+                         << " | " << padTeks("Nama Kegiatan", 24)
+                         << " | " << padTeks("Lokasi", 12)
+                         << " | " << padTeks("Kuota", 5) << " |\n";
+                    cout << garis << "\n";
                     tampilKegiatanRentangTanggal(rootBST, LR, tglAwal, tglAkhir, jumlahKetemu);
                     if (jumlahKetemu == 0) {
-                        cout << "  Tidak ada kegiatan pada rentang tanggal tersebut.\n";
-                    } else {
-                        cout << "Total ditemukan: " << jumlahKetemu << " kegiatan.\n";
+                        cout << "| " << padTeks("-", 2)
+                             << " | " << padTeks("-", 10)
+                             << " | " << padTeks("-", 8)
+                             << " | " << padTeks("Tidak ada kegiatan", 24)
+                             << " | " << padTeks("-", 12)
+                             << " | " << padTeks("-", 5) << " |\n";
                     }
+                    cout << garis << "\n";
+                    cout << "Total ditemukan: " << jumlahKetemu << " kegiatan.\n";
                 }
             } else if (pilihan == 5) {
                 string keahlianFilter;
@@ -253,14 +332,23 @@ int main() {
             } else if (pilihan == 6) {
                 tampilRelawanJamTerbanyak(LR);
             } else if (pilihan == 7) {
-                showAllData(LR, LK);
+                showAllKegiatan(LR, LK);
             } else if (pilihan == 8) {
                 cout << "\n=== KALENDER KEGIATAN SOSIAL (BST TRAVERSAL) ===\n";
                 if (rootBST == nullptr) {
                     cout << "Kalender BST masih kosong.\n";
                 } else {
+                    string garis = "+------------+----------+--------------------------+--------------+-------+";
                     cout << "\n[In-Order - Urut Kronologis Tanggal]:\n";
+                    cout << garis << "\n";
+                    cout << "| " << padTeks("Tanggal", 10)
+                         << " | " << padTeks("Kode", 8)
+                         << " | " << padTeks("Nama Kegiatan", 24)
+                         << " | " << padTeks("Lokasi", 12)
+                         << " | " << padTeks("Kuota", 5) << " |\n";
+                    cout << garis << "\n";
                     inOrder(rootBST, LR);
+                    cout << garis << "\n";
 
                     cout << "\n[Pre-Order]:\n";
                     preOrder(rootBST);
@@ -273,14 +361,11 @@ int main() {
                     statBST(rootBST);
                 }
             } else if (pilihan == 9) {
-                int subPilihan = 0;
                 cout << "\n--- MENU PENGHAPUSAN & PEMBATALAN ---\n";
                 cout << "1. Hapus Partisipasi (Relasi Relawan - Kegiatan)\n";
                 cout << "2. Hapus Data Relawan (beserta seluruh relasinya)\n";
                 cout << "3. Batalkan / Hapus Kegiatan (Notifikasi + Hapus MLL & BST)\n";
-                cout << "Pilih aksi (1-3): ";
-                cin >> subPilihan;
-                bersihkanBufferInput();
+                int subPilihan = bacaPilihanAngka("Pilih aksi (1-3): ", 1, 3);
 
                 if (subPilihan == 1) {
                     string idRel, kodeKeg;
@@ -334,46 +419,52 @@ int main() {
                                  << "' telah dihapus dari MLL dan BST Kalender.\n";
                         }
                     }
-                } else {
-                    cout << "[PERINGATAN] Sub-pilihan tidak valid.\n";
                 }
             } else if (pilihan == 10) {
-                int subPilihan = 0;
                 cout << "\n--- FITUR TAMBAHAN (SARAN) ---\n";
                 cout << "1. Cetak Sertifikat Relawan (berdasarkan batas jam minimal)\n";
                 cout << "2. Rekap Jumlah Kegiatan per Lokasi\n";
                 cout << "3. Cari Semua Kegiatan pada Tanggal Tertentu (BST)\n";
-                cout << "Pilih aksi (1-3): ";
-                cin >> subPilihan;
-                bersihkanBufferInput();
+                int subPilihan = bacaPilihanAngka("Pilih aksi (1-3): ", 1, 3);
 
                 if (subPilihan == 1) {
-                    int batasJam = 0;
-                    cout << "Masukkan batas minimal jam kontribusi: ";
-                    cin >> batasJam;
-                    bersihkanBufferInput();
+                    int batasJam = bacaAngkaPositif("Masukkan batas minimal jam kontribusi: ");
                     cetakSertifikatRelawan(LR, batasJam);
                 } else if (subPilihan == 2) {
                     rekapKegiatanPerLokasi(LK);
                 } else if (subPilihan == 3) {
-                    int tglCari = 0;
-                    cout << "Masukkan tanggal yang dicari (YYYYMMDD): ";
-                    cin >> tglCari;
-                    bersihkanBufferInput();
+                    int tglCari = bacaTanggalValid("Masukkan tanggal yang dicari (YYYYMMDD): ");
                     int jumlahKetemu = 0;
+                    string garis = "+----+------------+----------+--------------------------+--------------+-------+";
                     cout << "\nHasil pencarian kegiatan pada " << formatTanggal(tglCari) << ":\n";
+                    cout << garis << "\n";
+                    cout << "| " << padTeks("No", 2)
+                         << " | " << padTeks("Tanggal", 10)
+                         << " | " << padTeks("Kode", 8)
+                         << " | " << padTeks("Nama Kegiatan", 24)
+                         << " | " << padTeks("Lokasi", 12)
+                         << " | " << padTeks("Kuota", 5) << " |\n";
+                    cout << garis << "\n";
                     searchSemuaTanggalBST(rootBST, LR, tglCari, jumlahKetemu);
                     if (jumlahKetemu == 0) {
-                        cout << "  Tidak ada kegiatan pada tanggal tersebut.\n";
+                        cout << "| " << padTeks("-", 2)
+                             << " | " << padTeks("-", 10)
+                             << " | " << padTeks("-", 8)
+                             << " | " << padTeks("Tidak ada kegiatan", 24)
+                             << " | " << padTeks("-", 12)
+                             << " | " << padTeks("-", 5) << " |\n";
                     }
-                } else {
-                    cout << "[PERINGATAN] Sub-pilihan tidak valid.\n";
+                    cout << garis << "\n";
                 }
+            } else if (pilihan == 11) {
+                showListRelawanSaja(LR);
+            } else if (pilihan == 12) {
+                showListKegiatanSaja(LR, LK);
             } else if (pilihan == 0) {
                 selesai = true;
                 cout << "\nTerima kasih telah menggunakan Sistem Manajemen Kegiatan Relawan Sosial.\n";
             } else {
-                cout << "[PERINGATAN] Pilihan menu tidak dikenali. Silakan pilih 0-10.\n";
+                cout << "[PERINGATAN] Pilihan menu tidak dikenali. Silakan pilih 0-12.\n";
             }
         }
     }
