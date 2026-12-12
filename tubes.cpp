@@ -1,7 +1,7 @@
 ﻿#include "tubes.h"
 
 
-// ==================== UTILITAS INTERNAL ====================
+// helper string & tanggal
 string toLowerStr(string s) {
     string hasil = s;
     int i = 0;
@@ -33,7 +33,7 @@ string formatTanggal(int tanggal) {
     return strHari + "-" + strBulan + "-" + strTahun;
 }
 
-// ==================== INISIALISASI & ALOKASI ====================
+// inisialisasi MLL
 void createListRelawan(ListRelawan &LR) {
     LR.first = nullptr;
 }
@@ -67,7 +67,7 @@ adrRelasi allocateRelasi(string peran, int jamKontribusi, adrChild ptrKegiatan) 
     return R;
 }
 
-// ==================== OPERASI DASAR MLL-01 ====================
+// operasi MLL
 void insertFirstRelawan(ListRelawan &LR, adrParent P) {
     if (P != nullptr) {
         if (LR.first == nullptr) {
@@ -210,7 +210,6 @@ void deleteRelawan(ListRelawan &LR, string idRelawan, bool &berhasil) {
     }
 
     if (ditemukan) {
-        // Hapus seluruh node relasi milik parent terlebih dahulu
         adrRelasi R = P->firstRelasi;
         while (R != nullptr) {
             adrRelasi hapusR = R;
@@ -250,7 +249,6 @@ void deleteKegiatan(ListRelawan &LR, ListKegiatan &LK, string kodeKegiatan, adrC
     }
 
     if (ditemukan) {
-        // Hapus seluruh relasi dari semua parent yang menunjuk ke kegiatan ini
         adrParent P = LR.first;
         while (P != nullptr) {
             bool hapusRel = false;
@@ -258,7 +256,6 @@ void deleteKegiatan(ListRelawan &LR, ListKegiatan &LK, string kodeKegiatan, adrC
             P = P->next;
         }
 
-        // Lepas node C dari ListKegiatan (single linked list dengan first & last)
         if (C == LK.first && C == LK.last) {
             LK.first = nullptr;
             LK.last = nullptr;
@@ -272,7 +269,7 @@ void deleteKegiatan(ListRelawan &LR, ListKegiatan &LK, string kodeKegiatan, adrC
         }
 
         C->next = nullptr;
-        deletedChild = C; // Dikembalikan agar caller dapat menghapus node BST terkait sebelum delete
+        deletedChild = C;
         berhasil = true;
     }
 }
@@ -353,7 +350,6 @@ void showAllKegiatan(ListRelawan LR, ListKegiatan LK) {
                  << " (" << C->info.tanggal << ")"
                  << " | Kuota: " << terdaftar << "/" << C->info.kebutuhanRelawan << "\n";
 
-            // Tampilkan daftar relawan yang terdaftar di kegiatan ini
             adrParent P = LR.first;
             bool adaPeserta = false;
             while (P != nullptr) {
@@ -387,7 +383,7 @@ void showAllData(ListRelawan LR, ListKegiatan LK) {
     showAllKegiatan(LR, LK);
 }
 
-// ==================== FUNGSIONALITAS KHUSUS TOPIK 6 ====================
+// fitur khusus
 bool daftarRelawanKeKegiatan(ListRelawan &LR, ListKegiatan LK, string idRelawan, string kodeKegiatan, string peran, int jamKontribusi) {
     bool sukses = false;
     adrParent P = findRelawan(LR, idRelawan);
@@ -479,7 +475,6 @@ void tampilRelawanJamTerbanyak(ListRelawan LR) {
         adrParent P = LR.first;
         int maxJam = -1;
 
-        // Tahap 1: Cari nilai total jam kontribusi maksimum
         while (P != nullptr) {
             int total = hitungTotalJamRelawan(P);
             if (total > maxJam) {
@@ -491,7 +486,6 @@ void tampilRelawanJamTerbanyak(ListRelawan LR) {
         if (maxJam <= 0) {
             cout << "Belum ada relawan yang memiliki catatan jam kontribusi.\n";
         } else {
-            // Tahap 2: Tampilkan semua relawan yang memiliki jam == maxJam (mengakomodasi seri)
             cout << "Total Jam Kontribusi Tertinggi: " << maxJam << " jam\n";
             P = LR.first;
             while (P != nullptr) {
@@ -508,7 +502,7 @@ void tampilRelawanJamTerbanyak(ListRelawan LR) {
     }
 }
 
-// ==================== FUNGSIONALITAS SARAN (OPSIONAL) ====================
+// fitur tambahan
 void cetakSertifikatRelawan(ListRelawan LR, int batasJam) {
     cout << "\n=== SERTIFIKAT APRESIASI RELAWAN (MINIMAL " << batasJam << " JAM) ===\n";
     if (LR.first == nullptr) {
@@ -575,7 +569,6 @@ void rekapKegiatanPerLokasi(ListKegiatan LK) {
         while (C != nullptr) {
             string lokSekarang = toLowerStr(C->info.lokasi);
 
-            // Cek apakah lokasi ini sudah pernah dihitung di node sebelumnya
             adrChild cek = LK.first;
             bool sudahDihitung = false;
             while (cek != C && !sudahDihitung) {
@@ -607,7 +600,7 @@ void rekapKegiatanPerLokasi(ListKegiatan LK) {
 
 
 
-// ==================== INISIALISASI & ALOKASI ====================
+// inisialisasi BST
 void createBST(adrBST &root) {
     root = nullptr;
 }
@@ -621,7 +614,7 @@ adrBST allocateNodeBST(int tanggal, adrChild ptrKegiatan) {
     return nodeBaru;
 }
 
-// ==================== OPERASI DASAR BST (REKURSIF) ====================
+// operasi BST
 void insertBST(adrBST &root, adrBST nodeBaru) {
     if (nodeBaru != nullptr) {
         if (root == nullptr) {
@@ -629,7 +622,6 @@ void insertBST(adrBST &root, adrBST nodeBaru) {
         } else if (nodeBaru->tanggal < root->tanggal) {
             insertBST(root->left, nodeBaru);
         } else {
-            // Aturan key kembar: tanggal >= root->tanggal masuk ke subtree kanan
             insertBST(root->right, nodeBaru);
         }
     }
@@ -665,7 +657,6 @@ void searchSemuaTanggalBST(adrBST root, ListRelawan LR, int tanggal, int &jumlah
                      << " | Tanggal: " << formatTanggal(root->tanggal)
                      << " | Relawan Terdaftar: " << terdaftar << "/" << root->ptrKegiatan->info.kebutuhanRelawan << "\n";
             }
-            // Cek subtree kanan karena key kembar selalu masuk ke kanan
             searchSemuaTanggalBST(root->right, LR, tanggal, jumlahDitemukan);
         }
     }
@@ -703,32 +694,26 @@ void deleteBST(adrBST &root, int tanggal, adrChild targetChild, bool &berhasil) 
     } else if (tanggal > root->tanggal) {
         deleteBST(root->right, tanggal, targetChild, berhasil);
     } else {
-        // Tanggal cocok; pastikan ptrKegiatan juga cocok (penanganan key kembar)
         if (root->ptrKegiatan != targetChild) {
             deleteBST(root->right, tanggal, targetChild, berhasil);
         } else {
-            // Node target ditemukan
             if (root->left == nullptr && root->right == nullptr) {
-                // Kasus 1: Node daun (0 anak)
                 delete root;
                 root = nullptr;
                 berhasil = true;
             } else if (root->left == nullptr) {
-                // Kasus 2a: Hanya punya anak kanan
                 adrBST hapus = root;
                 root = root->right;
                 hapus->right = nullptr;
                 delete hapus;
                 berhasil = true;
             } else if (root->right == nullptr) {
-                // Kasus 2b: Hanya punya anak kiri
                 adrBST hapus = root;
                 root = root->left;
                 hapus->left = nullptr;
                 delete hapus;
                 berhasil = true;
             } else {
-                // Kasus 3: Punya 2 anak -> ganti dengan in-order successor (min di subtree kanan)
                 adrBST succ = findMinBST(root->right);
                 root->tanggal = succ->tanggal;
                 root->ptrKegiatan = succ->ptrKegiatan;
@@ -822,15 +807,13 @@ void statBST(adrBST root) {
     }
 }
 
-// ==================== FUNGSIONALITAS KHUSUS 2 (BST) ====================
+// cari rentang tanggal BST
 void tampilKegiatanRentangTanggal(adrBST root, ListRelawan LR, int tglAwal, int tglAkhir, int &jumlahDitemukan) {
     if (root != nullptr) {
-        // Pruning subtree kiri: hanya telusuri jika tanggal node saat ini > tglAwal
         if (root->tanggal > tglAwal) {
             tampilKegiatanRentangTanggal(root->left, LR, tglAwal, tglAkhir, jumlahDitemukan);
         }
 
-        // Proses node saat ini jika berada dalam rentang [tglAwal, tglAkhir]
         if (root->tanggal >= tglAwal && root->tanggal <= tglAkhir) {
             if (root->ptrKegiatan != nullptr) {
                 int terdaftar = countRelawanKegiatan(LR, root->ptrKegiatan);
@@ -843,7 +826,6 @@ void tampilKegiatanRentangTanggal(adrBST root, ListRelawan LR, int tglAwal, int 
             }
         }
 
-        // Pruning subtree kanan: telusuri jika tanggal node saat ini <= tglAkhir (mendukung key kembar)
         if (root->tanggal <= tglAkhir) {
             tampilKegiatanRentangTanggal(root->right, LR, tglAwal, tglAkhir, jumlahDitemukan);
         }

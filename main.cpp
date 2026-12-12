@@ -1,6 +1,6 @@
 #include "tubes.h"
 
-// ==================== PROSEDUR BANTU INPUT ====================
+// helper input
 void bersihkanBufferInput() {
     if (cin.fail()) {
         cin.clear();
@@ -21,7 +21,7 @@ bool validasiFormatTanggal(int tanggal) {
     return valid;
 }
 
-// ==================== PROSEDUR TAMBAH KEGIATAN TERINTEGRASI (MLL + BST) ====================
+// tambah kegiatan ke MLL & BST
 bool tambahKegiatanTerintegrasi(ListKegiatan &LK, adrBST &rootBST, Kegiatan dataBaru) {
     bool sukses = false;
     if (findKegiatan(LK, dataBaru.kodeKegiatan) != nullptr) {
@@ -41,9 +41,9 @@ bool tambahKegiatanTerintegrasi(ListKegiatan &LK, adrBST &rootBST, Kegiatan data
     return sukses;
 }
 
-// ==================== DATA AWAL (DUMMY) UNTUK PENGUJIAN ====================
+// data dummy
 void muatDataDummy(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
-    // 1. Tambah 5 Data Relawan (Parent - Insert First)
+    // relawan
     Relawan r1 = {"REL-01", "Budi Santoso", "Bandung", "Medis"};
     Relawan r2 = {"REL-02", "Siti Rahma", "Jakarta", "Logistik"};
     Relawan r3 = {"REL-03", "Andi Wijaya", "Bandung", "Edukasi"};
@@ -56,8 +56,7 @@ void muatDataDummy(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
     insertFirstRelawan(LR, allocateRelawan(r4));
     insertFirstRelawan(LR, allocateRelawan(r5));
 
-    // 2. Tambah 6 Data Kegiatan Sosial (Child - Insert Last + BST Kalender)
-    // KEG-03 dan KEG-06 sengaja bertanggal sama (20261125) untuk menguji key kembar BST & validasi bentrok
+    // kegiatan
     Kegiatan k1 = {"KEG-02", "Tanam Pohon Citarum", "Bandung", 20261115, 3};
     Kegiatan k2 = {"KEG-01", "Baksos Desa Sukamaju", "Garut", 20261105, 2};
     Kegiatan k3 = {"KEG-03", "Donor Darah Kampus", "Bandung", 20261125, 3};
@@ -72,7 +71,7 @@ void muatDataDummy(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
     tambahKegiatanTerintegrasi(LK, rootBST, k5);
     tambahKegiatanTerintegrasi(LK, rootBST, k6);
 
-    // 3. Daftarkan beberapa relasi partisipasi awal
+    // relasi awal
     daftarRelawanKeKegiatan(LR, LK, "REL-01", "KEG-01", "Tim Medis", 6);
     daftarRelawanKeKegiatan(LR, LK, "REL-01", "KEG-02", "Anggota Lapangan", 4);
     daftarRelawanKeKegiatan(LR, LK, "REL-01", "KEG-03", "Koordinator Medis", 5);
@@ -82,7 +81,7 @@ void muatDataDummy(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
     daftarRelawanKeKegiatan(LR, LK, "REL-04", "KEG-01", "Perawat", 6);
 }
 
-// ==================== PEMBERSIHAN MEMORI SAAT KELUAR ====================
+// hapus memori
 void bersihkanSemuaMemori(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
     deleteAllBST(rootBST);
 
@@ -110,7 +109,7 @@ void bersihkanSemuaMemori(ListRelawan &LR, ListKegiatan &LK, adrBST &rootBST) {
     LK.last = nullptr;
 }
 
-// ==================== TAMPILAN MENU UTAMA ====================
+// menu utama
 void tampilkanMenuUtama() {
     cout << "\n==========================================================\n";
     cout << "          SISTEM MANAJEMEN KEGIATAN RELAWAN SOSIAL        \n";
@@ -131,9 +130,8 @@ void tampilkanMenuUtama() {
     cout << "Masukkan pilihan menu: ";
 }
 
-// ==================== PROGRAM UTAMA ====================
+// main
 int main() {
-    // Deklarasi variabel utama struktur data
     ListRelawan LR;
     ListKegiatan LK;
     adrBST rootBST;
@@ -142,7 +140,6 @@ int main() {
     createListKegiatan(LK);
     createBST(rootBST);
 
-    // Muat data dummy awal agar aplikasi siap langsung diuji
     cout << "Memuat data awal (dummy) kegiatan relawan sosial...\n";
     muatDataDummy(LR, LK, rootBST);
 
@@ -310,7 +307,6 @@ int main() {
                     if (target == nullptr) {
                         cout << "[GAGAL] Kegiatan '" << kodeKeg << "' tidak ditemukan.\n";
                     } else {
-                        // Tampilkan pemberitahuan pembatalan ke seluruh relawan terdaftar
                         notifikasiPembatalanKegiatan(LR, target);
 
                         int tglTarget = target->info.tanggal;
